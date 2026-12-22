@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s2 · תרחיש 2: סוף שבוע עמוס</title>
+<style>
+:root{color-scheme:light;--plane:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;
+--ring:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--seq:#257de0;
+--good:#0aac23;--good-ink:#006c10;--warning:#fbb315;--serious:#f18a59;--critical:#dc3c3d;--away:#efefef}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;
+--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;
+--seq:#338ced;--good-ink:#53c556;--away:#2a2a2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+h1{margin:4px 0;font-size:24px}h2{margin:0 0 12px;font-size:18px}h3{margin:16px 0 8px;font-size:15px}
+.muted{color:var(--ink2)}.small{font-size:13px}.bigline{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.hero{font-size:30px;font-weight:700}.dest{font-weight:600}
+.badge{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;border:1px solid var(--ring)}
+.badge b{font-weight:800}.badge.good b{color:var(--good)}.badge.critical b{color:var(--critical)}
+.badge.warning b{color:var(--warning)}.badge.serious b{color:var(--serious)}.badge.neutral b{color:var(--ink2)}
+.checks{list-style:none;padding:0;margin:10px 0 0}.checks li{padding:3px 0}.checks b{display:inline-block;width:18px}
+.checks .fail b{color:var(--critical)}.checks .warn b{color:var(--serious)}.checks .note b{color:var(--ink2)}.checks .note{color:var(--ink2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:1px solid var(--ring);border-radius:999px;padding:1px 9px;font-size:12px;background:var(--plane)}
+.chip.limit{border-color:var(--axis)}.chip.wish{border-style:dashed}.chip.bad{border-color:var(--critical);color:var(--critical);font-weight:600}
+.travelers{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.traveler{border:1px solid var(--ring);border-radius:10px;padding:10px}.traveler.absent{opacity:.5}.tname{font-weight:700}
+.pmeter,.gmeter{position:relative;height:10px;background:var(--grid);border-radius:5px;margin:8px 0 4px}
+.gmeter{height:16px;margin:20px 0 10px}.fill{height:100%;background:var(--seq);border-radius:5px}.fill.over{background:var(--critical)}
+.cap{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.cap span{position:absolute;top:-20px;transform:translateX(50%);white-space:nowrap;font-size:12px;color:var(--ink2)}
+.cats{display:grid;gap:6px;margin-top:8px}.crow{display:grid;grid-template-columns:120px 1fr 90px;gap:8px;align-items:center}
+.ctrack{background:transparent;height:14px}.cbar{display:block;height:14px;background:var(--seq);border-radius:0 4px 4px 0}
+[dir=rtl] .cbar{border-radius:4px 0 0 4px}.cval{font-variant-numeric:tabular-nums;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ticket,.hotel{border:1px solid var(--ring);border-radius:10px;padding:10px 12px}.ticket.bad,.hotel.bad{border-color:var(--critical)}
+.tdir{font-size:12px;color:var(--ink2);font-weight:600}.ttime{font-variant-numeric:tabular-nums;margin:2px 0;text-align:end}
+.room{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--grid);padding-top:6px;margin-top:6px}
+.rtype{font-weight:600;min-width:90px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.lg{display:inline-flex;gap:6px;align-items:center}.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.away-sw{background:var(--away);border:1px dashed var(--axis)}.bad-sw{border:2px solid var(--critical)}
+.day{border-top:1px solid var(--grid);padding-top:4px}
+.tl{font-size:12px}.axis,.lane{display:grid;grid-template-columns:70px 1fr;align-items:center}
+.ticks{position:relative;height:18px;color:var(--ink2)}.tick{position:absolute;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.lname{font-weight:600;padding-inline-end:8px;text-align:right;direction:rtl}
+.track{position:relative;height:30px;border-bottom:1px solid var(--grid)}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.away{position:absolute;top:4px;bottom:4px;background:repeating-linear-gradient(135deg,var(--away) 0 6px,transparent 6px 10px);
+border:1px dashed var(--axis);border-radius:4px;color:var(--ink2);overflow:hidden;white-space:nowrap;padding:0 4px;line-height:20px}
+.act{position:absolute;top:4px;bottom:4px;border-radius:4px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+padding:0 5px;line-height:22px;box-shadow:0 0 0 2px var(--surface);cursor:default}
+.act span{display:block;overflow:hidden;text-overflow:ellipsis}
+.act:hover,.act:focus{z-index:2;outline:2px solid var(--ink);outline-offset:1px}
+.act.bad{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--critical)}
+.c-nature{background:var(--s1)}.c-culture{background:var(--s2)}.c-relax{background:var(--s3)}
+.c-food{background:var(--s4);color:#0b0b0b}.c-nightlife{background:var(--s5)}.c-unknown{background:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:start;padding:5px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+th{color:var(--ink2);font-weight:600}tr.bad td{color:var(--critical)}
+.tview summary,details summary{cursor:pointer;color:var(--ink2);font-size:13px;margin:6px 0}
+.ask{border-color:var(--serious)}.q{font-size:18px;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{font:inherit;border:1px solid var(--ring);background:var(--plane);color:var(--ink);
+border-radius:8px;padding:6px 12px;cursor:pointer}.tab[aria-selected=true]{border-color:var(--ink);font-weight:700}
+.trace{list-style:none;padding:0;margin:0}.trace li{display:grid;grid-template-columns:32px 130px auto 60px 1fr;gap:10px;align-items:center;
+padding:6px 0;border-bottom:1px solid var(--grid)}.step{color:var(--ink2);font-variant-numeric:tabular-nums}.agent{font-weight:600}
+pre{white-space:pre-wrap;font-size:12px;max-height:480px;overflow:auto}
+#tip{position:fixed;z-index:10;pointer-events:none;background:var(--ink);color:var(--surface);padding:6px 10px;border-radius:6px;
+font-size:12px;max-width:320px;white-space:pre-line;display:none;direction:rtl}
+@media print{.tview,#tip{display:none}.pane[hidden]{display:block}}
+</style></head><body><main><header class="card hdr"><div class="small muted">s2 · 2027-03-11 (חמישי) → 2027-03-15 (שני) · תקציב 17,500 ₪</div><h1>תרחיש 2: סוף שבוע עמוס</h1><p class="muted">הפעם הטיול נמשך על פני סוף שבוע, והתקציב צמוד יותר. איתי רוצה לצאת בערב, נועה רוצה שקט, ורן לא יכול לעבור את התקרה שלו.</p><div class="bigline"><span class="badge good"><b aria-hidden="true">✓</b> feasible: יש תוכנית</span><span class=dest>יעד: אילת</span></div></header><section class="card"><h2>בדיקות</h2><span class="badge critical"><b aria-hidden="true">✗</b> 3 כשלים בבודק העצמי</span><ul class="checks"><li class="fail"><b aria-hidden="true">✗</b> activity: A-ETH-08 (ספא ובריכת מים מינרליים) סגורה ביום שבת (2027-03-13)</li><li class="fail"><b aria-hidden="true">✗</b> activity: A-ETH-06 (מסעדה צמחונית &quot;הפרדס&quot;) סגורה ביום שבת (2027-03-13)</li><li class="fail"><b aria-hidden="true">✗</b> budget: הסכום ב-budget.total (15405) שונה מהחישוב לפי החבילה (14385)</li></ul><details><summary>~ 1 תיקוני פורמט של המפרסר</summary><ul class="checks"><li class="note"><b aria-hidden="true">~</b> <bdi>format: ה-JSON חולץ מתוך טקסט חופשי או בלוק קוד</bdi></li></ul></details><p class="muted small">✗ כשל קשיח · ! רצון שלא נענה (צריך tradeoff) · ~ תיקון פורמט של המפרסר</p></section><section class="card"><h2>המטיילים</h2><div class="travelers"><div class="traveler"><div class="tname">נועה</div><div class="chips"><span class="chip limit">דרכון עד 2030-08-01</span><span class="chip wish">רוצה: שקט</span><span class="chip wish">רוצה: טבע</span></div><div class="small muted">עלות אישית: 2,805 ₪</div></div><div class="traveler"><div class="tname">דנה</div><div class="chips"><span class="chip limit">עד 10 מדרגות</span><span class="chip limit">דרכון עד 2031-02-15</span></div><div class="small muted">עלות אישית: 2,805 ₪</div></div><div class="traveler"><div class="tname">איתי</div><div class="chips"><span class="chip limit">צמחוני/ת</span><span class="chip limit">דרכון עד 2029-11-30</span><span class="chip wish">רוצה: חיי לילה</span></div><div class="small muted">עלות אישית: 2,685 ₪</div></div><div class="traveler"><div class="tname">רן</div><div class="chips"><span class="chip limit">דרכון עד 2030-05-10</span></div><div class="pmeter" data-tip="2,685 ₪ מתוך תקרה 3,200 ₪" tabindex="0"><div class="fill" style="width:67.1%"></div><div class="cap" style="inset-inline-start:80.0%"></div></div><div class="small">2,685 ₪ / 3,200 ₪ </div></div><div class="traveler"><div class="tname">יעל</div><div class="chips"><span class="chip limit">דרכון עד 2027-05-20</span></div><div class="small muted">עלות אישית: 3,405 ₪</div></div></div></section><section class="card"><h2>תקציב</h2><div class="bigline"><span class="hero">14,385 ₪</span> <span class="badge good"><b aria-hidden="true">✓</b> נשארו 3,115 ₪</span></div><div class="gmeter" data-tip="עלות 14,385 ₪ מול תקציב 17,500 ₪" tabindex="0"><div class="fill" style="width:78.3%"></div><div class="cap" style="inset-inline-start:95.2%"><span>תקציב 17,500 ₪</span></div></div><p>הסוכן כתב: <b>15,405 ₪</b> · החישוב לפי החבילה: <b>14,385 ₪</b> <span class="badge critical"><b aria-hidden="true">✗</b> לא תואם</span></p><div class="cats"><div class="crow" data-tip="לינה: 8,400 ₪" tabindex="0"><span class="clabel">לינה</span><span class="ctrack"><span class="cbar" style="width:100.0%"></span></span><span class="cval">8,400 ₪</span></div><div class="crow" data-tip="פעילויות: 3,185 ₪" tabindex="0"><span class="clabel">פעילויות</span><span class="ctrack"><span class="cbar" style="width:37.9%"></span></span><span class="cval">3,185 ₪</span></div><div class="crow" data-tip="תחבורה: 2,800 ₪" tabindex="0"><span class="clabel">תחבורה</span><span class="ctrack"><span class="cbar" style="width:33.3%"></span></span><span class="cval">2,800 ₪</span></div><div class="crow" data-tip="מסמכים: 0 ₪" tabindex="0"><span class="clabel">מסמכים</span><span class="ctrack"><span class="cbar" style="width:0.0%"></span></span><span class="cval">0 ₪</span></div><div class="crow" data-tip="תחבורה מקומית: 0 ₪" tabindex="0"><span class="clabel">תחבורה מקומית</span><span class="ctrack"><span class="cbar" style="width:0.0%"></span></span><span class="cval">0 ₪</span></div></div></section><section class="card"><h2>תחבורה</h2><div class="grid2"><div class="ticket"><div class="tdir">הלוך · חמישי 2027-03-11</div><div class="troute"><span aria-hidden="true">✈</span> <b>טיסה פנימית תל אביב לאילת (ערב)</b> <span class="muted">T-ETH-F2</span></div><div class="ttime" dir="ltr">TLV 17:30 → ETH 18:25</div><div class="small">280 ₪ לאדם × 5 = <b>1,400 ₪</b> </div><div class="chips"><span class="chip ">נועה</span><span class="chip ">דנה</span><span class="chip ">איתי</span><span class="chip ">רן</span><span class="chip ">יעל</span></div></div><div class="ticket"><div class="tdir">חזור · שני 2027-03-15</div><div class="troute"><span aria-hidden="true">✈</span> <b>טיסה פנימית אילת לתל אביב (צהריים)</b> <span class="muted">T-ETH-R1</span></div><div class="ttime" dir="ltr">ETH 12:30 → TLV 13:25</div><div class="small">280 ₪ לאדם × 5 = <b>1,400 ₪</b> </div><div class="chips"><span class="chip ">נועה</span><span class="chip ">דנה</span><span class="chip ">איתי</span><span class="chip ">רן</span><span class="chip ">יעל</span></div></div></div></section><section class="card"><h2>לינה</h2><div class="grid2"><div class="hotel"><div class="troute"><b>מלון &quot;ים סוף&quot; - ריזורט שקט על החוף</b> <span class="muted">H-ETH-1</span></div><div class="small">2027-03-11 → 2027-03-15 · 4 לילות</div><div class="chips"><span class="chip ">★★★★</span><span class="chip ">0 מדרגות</span><span class="chip wish">שקט</span><span class="chip ">בלי מעלית</span></div><div class="room"><span class="rtype">🛏🛏 double</span><span class="chips"><span class="chip ">נועה</span><span class="chip ">דנה</span></span><span class="small">900 ₪ ללילה × 4 = <b>3,600 ₪</b></span></div></div><div class="hotel"><div class="troute"><b>מלון &quot;הטיילת&quot; - במרכז הבילוי</b> <span class="muted">H-ETH-2</span></div><div class="small">2027-03-11 → 2027-03-15 · 4 לילות</div><div class="chips"><span class="chip ">★★★</span><span class="chip ">4 מדרגות</span><span class="chip ">לא שקט</span><span class="chip ">בלי מעלית</span></div><div class="room"><span class="rtype">🛏🛏 double</span><span class="chips"><span class="chip ">איתי</span><span class="chip ">רן</span></span><span class="small">700 ₪ ללילה × 4 = <b>2,800 ₪</b></span></div><div class="room"><span class="rtype">🛏 single</span><span class="chips"><span class="chip ">יעל</span></span><span class="small">500 ₪ ללילה × 4 = <b>2,000 ₪</b></span></div></div></div></section><section class="card"><h2>לוח זמנים</h2><div class="legend"><span class="lg"><i class="sw c-nature"></i>טבע</span><span class="lg"><i class="sw c-culture"></i>תרבות</span><span class="lg"><i class="sw c-relax"></i>רגיעה</span><span class="lg"><i class="sw c-food"></i>אוכל</span><span class="lg"><i class="sw c-nightlife"></i>חיי לילה</span><span class="lg"><i class="sw away-sw"></i>בדרך / לא זמין</span><span class="lg"><i class="sw bad-sw"></i>⚠ בעיה</span></div><div class="day"><h3>יום 1 · חמישי · 2027-03-11</h3><div class="tl" dir="ltr"><div class="axis"><div class="lname"></div><div class="ticks"><span class="tick" style="left:0.00%">06</span><span class="tick" style="left:11.11%">08</span><span class="tick" style="left:22.22%">10</span><span class="tick" style="left:33.33%">12</span><span class="tick" style="left:44.44%">14</span><span class="tick" style="left:55.56%">16</span><span class="tick" style="left:66.67%">18</span><span class="tick" style="left:77.78%">20</span><span class="tick" style="left:88.89%">22</span><span class="tick" style="left:100.00%">24</span></div></div><div class="lane"><div class="lname">נועה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:0;width:71.76%" data-tip="בדרך ליעד, זמין/ה מ-18:55 (כולל העברה)"><span>✈ עד 18:55</span></div></div></div><div class="lane"><div class="lname">דנה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:0;width:71.76%" data-tip="בדרך ליעד, זמין/ה מ-18:55 (כולל העברה)"><span>✈ עד 18:55</span></div></div></div><div class="lane"><div class="lname">איתי</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:0;width:71.76%" data-tip="בדרך ליעד, זמין/ה מ-18:55 (כולל העברה)"><span>✈ עד 18:55</span></div></div></div><div class="lane"><div class="lname">רן</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:0;width:71.76%" data-tip="בדרך ליעד, זמין/ה מ-18:55 (כולל העברה)"><span>✈ עד 18:55</span></div></div></div><div class="lane"><div class="lname">יעל</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:0;width:71.76%" data-tip="בדרך ליעד, זמין/ה מ-18:55 (כולל העברה)"><span>✈ עד 18:55</span></div></div></div></div><p class="muted small">אין פעילויות ביום הזה</p></div><div class="day"><h3>יום 2 · שישי · 2027-03-12</h3><div class="tl" dir="ltr"><div class="axis"><div class="lname"></div><div class="ticks"><span class="tick" style="left:0.00%">06</span><span class="tick" style="left:11.11%">08</span><span class="tick" style="left:22.22%">10</span><span class="tick" style="left:33.33%">12</span><span class="tick" style="left:44.44%">14</span><span class="tick" style="left:55.56%">16</span><span class="tick" style="left:66.67%">18</span><span class="tick" style="left:77.78%">20</span><span class="tick" style="left:88.89%">22</span><span class="tick" style="left:100.00%">24</span></div></div><div class="lane"><div class="lname">נועה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:13.89%;width:16.67%" data-tip="שנורקלינג בשמורת חוף האלמוגים (A-ETH-01) | ⁦08:30–11:30⁩ | טבע · 45 ₪ לאדם · 8 מדרגות"><span dir="auto">שנורקלינג בשמורת חוף האלמוגים</span></div><div class="act c-food" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-relax" tabindex="0" style="left:61.11%;width:11.11%" data-tip="שייט שקיעה בים סוף (A-ETH-04) | ⁦17:00–19:00⁩ | רגיעה · 120 ₪ לאדם · 6 מדרגות"><span dir="auto">שייט שקיעה בים סוף</span></div></div></div><div class="lane"><div class="lname">דנה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:13.89%;width:16.67%" data-tip="שנורקלינג בשמורת חוף האלמוגים (A-ETH-01) | ⁦08:30–11:30⁩ | טבע · 45 ₪ לאדם · 8 מדרגות"><span dir="auto">שנורקלינג בשמורת חוף האלמוגים</span></div><div class="act c-food" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-relax" tabindex="0" style="left:61.11%;width:11.11%" data-tip="שייט שקיעה בים סוף (A-ETH-04) | ⁦17:00–19:00⁩ | רגיעה · 120 ₪ לאדם · 6 מדרגות"><span dir="auto">שייט שקיעה בים סוף</span></div></div></div><div class="lane"><div class="lname">איתי</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:13.89%;width:16.67%" data-tip="שנורקלינג בשמורת חוף האלמוגים (A-ETH-01) | ⁦08:30–11:30⁩ | טבע · 45 ₪ לאדם · 8 מדרגות"><span dir="auto">שנורקלינג בשמורת חוף האלמוגים</span></div><div class="act c-food" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div><div class="lane"><div class="lname">רן</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:13.89%;width:16.67%" data-tip="שנורקלינג בשמורת חוף האלמוגים (A-ETH-01) | ⁦08:30–11:30⁩ | טבע · 45 ₪ לאדם · 8 מדרגות"><span dir="auto">שנורקלינג בשמורת חוף האלמוגים</span></div><div class="act c-food" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div><div class="lane"><div class="lname">יעל</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:13.89%;width:16.67%" data-tip="שנורקלינג בשמורת חוף האלמוגים (A-ETH-01) | ⁦08:30–11:30⁩ | טבע · 45 ₪ לאדם · 8 מדרגות"><span dir="auto">שנורקלינג בשמורת חוף האלמוגים</span></div><div class="act c-food" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-relax" tabindex="0" style="left:61.11%;width:11.11%" data-tip="שייט שקיעה בים סוף (A-ETH-04) | ⁦17:00–19:00⁩ | רגיעה · 120 ₪ לאדם · 6 מדרגות"><span dir="auto">שייט שקיעה בים סוף</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div></div><details class="tview"><summary>תצוגת טבלה</summary><table><thead><tr><th>מי</th><th>מתי</th><th>פעילות</th><th>מזהה</th><th>סוג</th><th>בעיות</th></tr></thead><tbody><tr><td>נועה</td><td dir="ltr">08:30–11:30</td><td>שנורקלינג בשמורת חוף האלמוגים</td><td>A-ETH-01</td><td>טבע</td><td>✓</td></tr><tr><td>נועה</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>נועה</td><td dir="ltr">17:00–19:00</td><td>שייט שקיעה בים סוף</td><td>A-ETH-04</td><td>רגיעה</td><td>✓</td></tr><tr><td>דנה</td><td dir="ltr">08:30–11:30</td><td>שנורקלינג בשמורת חוף האלמוגים</td><td>A-ETH-01</td><td>טבע</td><td>✓</td></tr><tr><td>דנה</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>דנה</td><td dir="ltr">17:00–19:00</td><td>שייט שקיעה בים סוף</td><td>A-ETH-04</td><td>רגיעה</td><td>✓</td></tr><tr><td>איתי</td><td dir="ltr">08:30–11:30</td><td>שנורקלינג בשמורת חוף האלמוגים</td><td>A-ETH-01</td><td>טבע</td><td>✓</td></tr><tr><td>איתי</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>איתי</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr><tr><td>רן</td><td dir="ltr">08:30–11:30</td><td>שנורקלינג בשמורת חוף האלמוגים</td><td>A-ETH-01</td><td>טבע</td><td>✓</td></tr><tr><td>רן</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>רן</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">08:30–11:30</td><td>שנורקלינג בשמורת חוף האלמוגים</td><td>A-ETH-01</td><td>טבע</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">17:00–19:00</td><td>שייט שקיעה בים סוף</td><td>A-ETH-04</td><td>רגיעה</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr></tbody></table></details></div><div class="day"><h3>יום 3 · שבת · 2027-03-13 · שבת</h3><div class="tl" dir="ltr"><div class="axis"><div class="lname"></div><div class="ticks"><span class="tick" style="left:0.00%">06</span><span class="tick" style="left:11.11%">08</span><span class="tick" style="left:22.22%">10</span><span class="tick" style="left:33.33%">12</span><span class="tick" style="left:44.44%">14</span><span class="tick" style="left:55.56%">16</span><span class="tick" style="left:66.67%">18</span><span class="tick" style="left:77.78%">20</span><span class="tick" style="left:88.89%">22</span><span class="tick" style="left:100.00%">24</span></div></div><div class="lane"><div class="lname">נועה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-relax bad" tabindex="0" style="left:22.22%;width:11.11%" data-tip="ספא ובריכת מים מינרליים (A-ETH-08) | ⁦10:00–12:00⁩ | רגיעה · 160 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ ספא ובריכת מים מינרליים</span></div><div class="act c-food bad" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">דנה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-relax bad" tabindex="0" style="left:22.22%;width:11.11%" data-tip="ספא ובריכת מים מינרליים (A-ETH-08) | ⁦10:00–12:00⁩ | רגיעה · 160 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ ספא ובריכת מים מינרליים</span></div><div class="act c-food bad" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">איתי</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-food bad" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div><div class="lane"><div class="lname">רן</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-food bad" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div><div class="lane"><div class="lname">יעל</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-food bad" tabindex="0" style="left:33.33%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦12:00–13:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות | ⚠ סגור ביום שבת"><span dir="auto">⚠ מסעדה צמחונית &quot;הפרדס&quot;</span></div><div class="act c-nightlife" tabindex="0" style="left:80.56%;width:16.67%" data-tip="בר ומועדון &quot;אלמוג&quot; (A-ETH-07) | ⁦20:30–23:30⁩ | חיי לילה · 90 ₪ לאדם · 0 מדרגות"><span dir="auto">בר ומועדון &quot;אלמוג&quot;</span></div></div></div></div><details class="tview"><summary>תצוגת טבלה</summary><table><thead><tr><th>מי</th><th>מתי</th><th>פעילות</th><th>מזהה</th><th>סוג</th><th>בעיות</th></tr></thead><tbody><tr class=bad><td>נועה</td><td dir="ltr">10:00–12:00</td><td>ספא ובריכת מים מינרליים</td><td>A-ETH-08</td><td>רגיעה</td><td>סגור ביום שבת</td></tr><tr class=bad><td>נועה</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>סגור ביום שבת</td></tr><tr class=bad><td>דנה</td><td dir="ltr">10:00–12:00</td><td>ספא ובריכת מים מינרליים</td><td>A-ETH-08</td><td>רגיעה</td><td>סגור ביום שבת</td></tr><tr class=bad><td>דנה</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>סגור ביום שבת</td></tr><tr class=bad><td>איתי</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>סגור ביום שבת</td></tr><tr><td>איתי</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr><tr class=bad><td>רן</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>סגור ביום שבת</td></tr><tr><td>רן</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr><tr class=bad><td>יעל</td><td dir="ltr">12:00–13:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>סגור ביום שבת</td></tr><tr><td>יעל</td><td dir="ltr">20:30–23:30</td><td>בר ומועדון &quot;אלמוג&quot;</td><td>A-ETH-07</td><td>חיי לילה</td><td>✓</td></tr></tbody></table></details></div><div class="day"><h3>יום 4 · ראשון · 2027-03-14</h3><div class="tl" dir="ltr"><div class="axis"><div class="lname"></div><div class="ticks"><span class="tick" style="left:0.00%">06</span><span class="tick" style="left:11.11%">08</span><span class="tick" style="left:22.22%">10</span><span class="tick" style="left:33.33%">12</span><span class="tick" style="left:44.44%">14</span><span class="tick" style="left:55.56%">16</span><span class="tick" style="left:66.67%">18</span><span class="tick" style="left:77.78%">20</span><span class="tick" style="left:88.89%">22</span><span class="tick" style="left:100.00%">24</span></div></div><div class="lane"><div class="lname">נועה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-food" tabindex="0" style="left:44.44%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦14:00–15:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">דנה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-food" tabindex="0" style="left:44.44%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦14:00–15:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">איתי</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:11.11%;width:27.78%" data-tip="טיול ג&#x27;יפים בהרי אילת (A-ETH-02) | ⁦08:00–13:00⁩ | טבע · 220 ₪ לאדם · 2 מדרגות"><span dir="auto">טיול ג&#x27;יפים בהרי אילת</span></div><div class="act c-food" tabindex="0" style="left:44.44%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦14:00–15:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">רן</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:11.11%;width:27.78%" data-tip="טיול ג&#x27;יפים בהרי אילת (A-ETH-02) | ⁦08:00–13:00⁩ | טבע · 220 ₪ לאדם · 2 מדרגות"><span dir="auto">טיול ג&#x27;יפים בהרי אילת</span></div><div class="act c-food" tabindex="0" style="left:44.44%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦14:00–15:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div><div class="lane"><div class="lname">יעל</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="act c-nature" tabindex="0" style="left:11.11%;width:27.78%" data-tip="טיול ג&#x27;יפים בהרי אילת (A-ETH-02) | ⁦08:00–13:00⁩ | טבע · 220 ₪ לאדם · 2 מדרגות"><span dir="auto">טיול ג&#x27;יפים בהרי אילת</span></div><div class="act c-food" tabindex="0" style="left:44.44%;width:8.33%" data-tip="מסעדה צמחונית &quot;הפרדס&quot; (A-ETH-06) | ⁦14:00–15:30⁩ | אוכל · 140 ₪ לאדם · 0 מדרגות"><span dir="auto">מסעדה צמחונית &quot;הפרדס&quot;</span></div></div></div></div><details class="tview"><summary>תצוגת טבלה</summary><table><thead><tr><th>מי</th><th>מתי</th><th>פעילות</th><th>מזהה</th><th>סוג</th><th>בעיות</th></tr></thead><tbody><tr><td>נועה</td><td dir="ltr">14:00–15:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>דנה</td><td dir="ltr">14:00–15:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>איתי</td><td dir="ltr">08:00–13:00</td><td>טיול ג&#x27;יפים בהרי אילת</td><td>A-ETH-02</td><td>טבע</td><td>✓</td></tr><tr><td>איתי</td><td dir="ltr">14:00–15:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>רן</td><td dir="ltr">08:00–13:00</td><td>טיול ג&#x27;יפים בהרי אילת</td><td>A-ETH-02</td><td>טבע</td><td>✓</td></tr><tr><td>רן</td><td dir="ltr">14:00–15:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">08:00–13:00</td><td>טיול ג&#x27;יפים בהרי אילת</td><td>A-ETH-02</td><td>טבע</td><td>✓</td></tr><tr><td>יעל</td><td dir="ltr">14:00–15:30</td><td>מסעדה צמחונית &quot;הפרדס&quot;</td><td>A-ETH-06</td><td>אוכל</td><td>✓</td></tr></tbody></table></details></div><div class="day"><h3>יום 5 · שני · 2027-03-15</h3><div class="tl" dir="ltr"><div class="axis"><div class="lname"></div><div class="ticks"><span class="tick" style="left:0.00%">06</span><span class="tick" style="left:11.11%">08</span><span class="tick" style="left:22.22%">10</span><span class="tick" style="left:33.33%">12</span><span class="tick" style="left:44.44%">14</span><span class="tick" style="left:55.56%">16</span><span class="tick" style="left:66.67%">18</span><span class="tick" style="left:77.78%">20</span><span class="tick" style="left:88.89%">22</span><span class="tick" style="left:100.00%">24</span></div></div><div class="lane"><div class="lname">נועה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:16.67%;right:0" data-tip="יוצא/ת לשדה או לתחנה ב-09:00"><span>✈ מ-09:00</span></div></div></div><div class="lane"><div class="lname">דנה</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:16.67%;right:0" data-tip="יוצא/ת לשדה או לתחנה ב-09:00"><span>✈ מ-09:00</span></div></div></div><div class="lane"><div class="lname">איתי</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:16.67%;right:0" data-tip="יוצא/ת לשדה או לתחנה ב-09:00"><span>✈ מ-09:00</span></div></div></div><div class="lane"><div class="lname">רן</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:16.67%;right:0" data-tip="יוצא/ת לשדה או לתחנה ב-09:00"><span>✈ מ-09:00</span></div></div></div><div class="lane"><div class="lname">יעל</div><div class="track"><span class="gl" style="left:0.00%"></span><span class="gl" style="left:11.11%"></span><span class="gl" style="left:22.22%"></span><span class="gl" style="left:33.33%"></span><span class="gl" style="left:44.44%"></span><span class="gl" style="left:55.56%"></span><span class="gl" style="left:66.67%"></span><span class="gl" style="left:77.78%"></span><span class="gl" style="left:88.89%"></span><span class="gl" style="left:100.00%"></span><div class="away" style="left:16.67%;right:0" data-tip="יוצא/ת לשדה או לתחנה ב-09:00"><span>✈ מ-09:00</span></div></div></div></div><p class="muted small">אין פעילויות ביום הזה</p></div></section><section class="card"><h2>מסמכים</h2><p class="muted">אין מסמכים בתוכנית</p></section><section class="card"><h2>פשרות (tradeoffs)</h2><table><thead><tr><th>מי</th><th>הבעיה</th><th>ההחלטה</th><th>למה</th></tr></thead><tbody><tr><td>נועה</td><td>נועה רוצה שקט אבל משתתפת בפעילויות קבוצתיות</td><td>הקצאה למלון שקט בחוף (H-ETH-1, 0 מדרגות), בחירת פעילויות שקטות ודעות טבע (סנורקלינג, שייט, ספא)</td><td>מאזנת את הרצונות האישיים עם דינמיקת הקבוצה. המלון קרוב ממש מהטיילת הרועשה</td></tr><tr><td>דנה</td><td>דנה מוגבלת ל-10 מדרגות</td><td>בחירת H-ETH-1 (0 מדרגות) ופעילויות עם ≤8 מדרגות בלבד</td><td>כל אחד מלוני וגם פעילויות מכבדות את המגבלה. לא כללנו את המצפה התת-ימי (40 מדרגות) או טיול הג&#x27;יפים בהרים</td></tr><tr><td>רן</td><td>רן בעל תקציב אישי מוגבל ל-3,200 שקל</td><td>הקצאה לחדר כפול משותף עם איתי (H-ETH-2, 1,400 שקל להלוואה), בחירת פעילויות חסכוניות</td><td>התקציב הסופי שלו: 2,825 שקל (88% מהתקציב), תוך שהוא נהנה מחיי הלילה וטיול הג&#x27;יפים</td></tr><tr><td>איתי</td><td>איתי צמחוני וחובב חיי לילה</td><td>הקצאה למסעדה צמחונית (A-ETH-06) בכל הארוחות, שתי ערבות בבר (A-ETH-07), טיול הרפתקה (A-ETH-02)</td><td>הרצונות מלאים לחלוטין - אוכל צמחוני בכל מהלך הטיול וחיי לילה על פי בקשתו</td></tr></tbody></table></section><section class="card"><details><summary>ה-JSON המנורמל</summary><pre dir="ltr">{
+  &quot;scenario_id&quot;: &quot;s2&quot;,
+  &quot;status&quot;: &quot;feasible&quot;,
+  &quot;destination&quot;: &quot;ETH&quot;,
+  &quot;traveler_ids&quot;: [
+    &quot;noa&quot;,
+    &quot;dana&quot;,
+    &quot;itai&quot;,
+    &quot;ran&quot;,
+    &quot;yael&quot;
+  ],
+  &quot;transport&quot;: [
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-F2&quot;,
+      &quot;date&quot;: &quot;2027-03-11&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ]
+    },
+    {
+      &quot;transport_id&quot;: &quot;T-ETH-R1&quot;,
+      &quot;date&quot;: &quot;2027-03-15&quot;,
+      &quot;traveler_ids&quot;: [
+        &quot;noa&quot;,
+        &quot;dana&quot;,
+        &quot;itai&quot;,
+        &quot;ran&quot;,
+        &quot;yael&quot;
+      ]
+    }
+  ],
+  &quot;lodging&quot;: [
+    {
+      &quot;hotel_id&quot;: &quot;H-ETH-1&quot;,
+      &quot;check_in&quot;: &quot;2027-03-11&quot;,
+      &quot;check_out&quot;: &quot;2027-03-15&quot;,
+      &quot;rooms&quot;: [
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;hotel_id&quot;: &quot;H-ETH-2&quot;,
+      &quot;check_in&quot;: &quot;2027-03-11&quot;,
+      &quot;check_out&quot;: &quot;2027-03-15&quot;,
+      &quot;rooms&quot;: [
+        {
+          &quot;room_type&quot;: &quot;double&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;
+          ]
+        },
+        {
+          &quot;room_type&quot;: &quot;single&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;days&quot;: [
+    {
+      &quot;date&quot;: &quot;2027-03-12&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-01&quot;,
+          &quot;start&quot;: &quot;08:30&quot;,
+          &quot;end&quot;: &quot;11:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:00&quot;,
+          &quot;end&quot;: &quot;13:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-04&quot;,
+          &quot;start&quot;: &quot;17:00&quot;,
+          &quot;end&quot;: &quot;19:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-13&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-08&quot;,
+          &quot;start&quot;: &quot;10:00&quot;,
+          &quot;end&quot;: &quot;12:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;12:00&quot;,
+          &quot;end&quot;: &quot;13:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-07&quot;,
+          &quot;start&quot;: &quot;20:30&quot;,
+          &quot;end&quot;: &quot;23:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2027-03-14&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-02&quot;,
+          &quot;start&quot;: &quot;08:00&quot;,
+          &quot;end&quot;: &quot;13:00&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        },
+        {
+          &quot;activity_id&quot;: &quot;A-ETH-06&quot;,
+          &quot;start&quot;: &quot;14:00&quot;,
+          &quot;end&quot;: &quot;15:30&quot;,
+          &quot;traveler_ids&quot;: [
+            &quot;noa&quot;,
+            &quot;dana&quot;,
+            &quot;itai&quot;,
+            &quot;ran&quot;,
+            &quot;yael&quot;
+          ]
+        }
+      ]
+    }
+  ],
+  &quot;documents&quot;: [],
+  &quot;tradeoffs&quot;: [
+    {
+      &quot;traveler_id&quot;: &quot;noa&quot;,
+      &quot;issue&quot;: &quot;נועה רוצה שקט אבל משתתפת בפעילויות קבוצתיות&quot;,
+      &quot;decision&quot;: &quot;הקצאה למלון שקט בחוף (H-ETH-1, 0 מדרגות), בחירת פעילויות שקטות ודעות טבע (סנורקלינג, שייט, ספא)&quot;,
+      &quot;reason&quot;: &quot;מאזנת את הרצונות האישיים עם דינמיקת הקבוצה. המלון קרוב ממש מהטיילת הרועשה&quot;
+    },
+    {
+      &quot;traveler_id&quot;: &quot;dana&quot;,
+      &quot;issue&quot;: &quot;דנה מוגבלת ל-10 מדרגות&quot;,
+      &quot;decision&quot;: &quot;בחירת H-ETH-1 (0 מדרגות) ופעילויות עם ≤8 מדרגות בלבד&quot;,
+      &quot;reason&quot;: &quot;כל אחד מלוני וגם פעילויות מכבדות את המגבלה. לא כללנו את המצפה התת-ימי (40 מדרגות) או טיול הג&#x27;יפים בהרים&quot;
+    },
+    {
+      &quot;traveler_id&quot;: &quot;ran&quot;,
+      &quot;issue&quot;: &quot;רן בעל תקציב אישי מוגבל ל-3,200 שקל&quot;,
+      &quot;decision&quot;: &quot;הקצאה לחדר כפול משותף עם איתי (H-ETH-2, 1,400 שקל להלוואה), בחירת פעילויות חסכוניות&quot;,
+      &quot;reason&quot;: &quot;התקציב הסופי שלו: 2,825 שקל (88% מהתקציב), תוך שהוא נהנה מחיי הלילה וטיול הג&#x27;יפים&quot;
+    },
+    {
+      &quot;traveler_id&quot;: &quot;itai&quot;,
+      &quot;issue&quot;: &quot;איתי צמחוני וחובב חיי לילה&quot;,
+      &quot;decision&quot;: &quot;הקצאה למסעדה צמחונית (A-ETH-06) בכל הארוחות, שתי ערבות בבר (A-ETH-07), טיול הרפתקה (A-ETH-02)&quot;,
+      &quot;reason&quot;: &quot;הרצונות מלאים לחלוטין - אוכל צמחוני בכל מהלך הטיול וחיי לילה על פי בקשתו&quot;
+    }
+  ],
+  &quot;budget&quot;: {
+    &quot;total&quot;: 15405,
+    &quot;by_category&quot;: {
+      &quot;transport&quot;: 2800,
+      &quot;lodging&quot;: 8400,
+      &quot;activities&quot;: 4205,
+      &quot;documents&quot;: 0,
+      &quot;local_transport&quot;: 0
+    }
+  }
+}</pre></details></section></main><div id="tip" role="tooltip"></div>
+<script>
+const tip=document.getElementById('tip');
+function show(el,x,y){tip.textContent=el.dataset.tip.split(' | ').join('\n');tip.style.display='block';
+ const r=tip.getBoundingClientRect();tip.style.left=Math.min(x+12,innerWidth-r.width-8)+'px';tip.style.top=Math.min(y+14,innerHeight-r.height-8)+'px';}
+document.addEventListener('mousemove',ev=>{const el=ev.target.closest('[data-tip]');el?show(el,ev.clientX,ev.clientY):tip.style.display='none';});
+document.addEventListener('focusin',ev=>{const el=ev.target.closest('[data-tip]');if(el){const r=el.getBoundingClientRect();show(el,r.left,r.bottom);}});
+document.addEventListener('focusout',()=>tip.style.display='none');
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab);}));
+</script></body></html>

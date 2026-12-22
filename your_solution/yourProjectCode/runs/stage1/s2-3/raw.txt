@@ -1,0 +1,225 @@
+```json
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R1",
+      "date": "2027-03-15",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "08:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "14:00",
+          "end": "15:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [],
+  "budget": {
+    "total": 15405,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 8400,
+      "activities": 4205,
+      "documents": 0,
+      "local_transport": 0
+    }
+  },
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "נועה רוצה שקט אבל משתתפת בפעילויות קבוצתיות",
+      "decision": "הקצאה למלון שקט בחוף (H-ETH-1, 0 מדרגות), בחירת פעילויות שקטות ודעות טבע (סנורקלינג, שייט, ספא)",
+      "reason": "מאזנת את הרצונות האישיים עם דינמיקת הקבוצה. המלון קרוב ממש מהטיילת הרועשה"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה מוגבלת ל-10 מדרגות",
+      "decision": "בחירת H-ETH-1 (0 מדרגות) ופעילויות עם ≤8 מדרגות בלבד",
+      "reason": "כל אחד מלוני וגם פעילויות מכבדות את המגבלה. לא כללנו את המצפה התת-ימי (40 מדרגות) או טיול הג'יפים בהרים"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "רן בעל תקציב אישי מוגבל ל-3,200 שקל",
+      "decision": "הקצאה לחדר כפול משותף עם איתי (H-ETH-2, 1,400 שקל להלוואה), בחירת פעילויות חסכוניות",
+      "reason": "התקציב הסופי שלו: 2,825 שקל (88% מהתקציב), תוך שהוא נהנה מחיי הלילה וטיול הג'יפים"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי צמחוני וחובב חיי לילה",
+      "decision": "הקצאה למסעדה צמחונית (A-ETH-06) בכל הארוחות, שתי ערבות בבר (A-ETH-07), טיול הרפתקה (A-ETH-02)",
+      "reason": "הרצונות מלאים לחלוטין - אוכל צמחוני בכל מהלך הטיול וחיי לילה על פי בקשתו"
+    }
+  ]
+}
+```

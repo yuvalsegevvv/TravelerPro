@@ -1,0 +1,2 @@
+computed total 16230 (agent wrote 16230), budget 30000
+~ format: ה-JSON חולץ מתוך טקסט חופשי או בלוק קוד

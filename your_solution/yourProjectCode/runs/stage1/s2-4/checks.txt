@@ -1,0 +1,6 @@
+computed total 15750 (agent wrote 16550), budget 17500
+✗ grounding: פעילות לא קיימת בחבילה "T-ETH-F2"
+✗ activity: A-ETH-08 (ספא ובריכת מים מינרליים) סגורה ביום שבת (2027-03-13)
+✗ grounding: פעילות לא קיימת בחבילה "T-ETH-R1"
+✗ budget: הסכום ב-budget.total (16550) שונה מהחישוב לפי החבילה (15750)
+~ format: ה-JSON חולץ מתוך טקסט חופשי או בלוק קוד

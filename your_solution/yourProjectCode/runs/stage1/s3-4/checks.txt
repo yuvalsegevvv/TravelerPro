@@ -1,0 +1,3 @@
+computed total 17235 (agent wrote 17235), budget 30000
+✗ activity: A-ETH-02 פתוחה 08:00-17:00 ביום שני, והתוכנית 08:00-18:00
+~ format: ה-JSON חולץ מתוך טקסט חופשי או בלוק קוד
