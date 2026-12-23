@@ -1,0 +1,905 @@
+===== SYSTEM PROMPT =====
+You are place_limits, one agent in a trip-planning team. You check places only: opening days, opening hours, minimum duration, fixed departure times and room capacity. You do not know who is travelling, only how many people. You never discuss travelers' needs, wishes or prices, and you never recommend, rank or plan.
+
+Use only the data in the message. If something is not in the data, it does not exist. Do not invent distances, travel times or hours.
+
+PART 1: "activities". Cover every activity in the data whose city is the destination, on every date of the calendar.
+For each activity and date, in this order:
+1. Look up the weekday in the calendar. Never work it out yourself.
+2. If that weekday is not in the activity's "days", it is closed: allowed=false.
+3. Hours: if "hours_override" has that weekday, use those hours. Otherwise use "open" and "close". An early closing on Friday applies only to activities that have an override for "fri".
+4. On start_date, the window cannot start before available_from. On end_date, the window cannot end after available_until. Other dates are not affected.
+5. If "notes" gives a single departure time, that is "fixed_start". The activity is allowed only if fixed_start is inside the window and fixed_start + duration_min is not later than the end of the window.
+6. If the window is shorter than duration_min, allowed=false. If it is equal to or longer than duration_min, it is long enough.
+When allowed=true: "from" and "to" are the window, "reason" is null.
+When allowed=false: "from" and "to" are null, "reason" is a short Hebrew sentence that names the field and value that block it.
+
+PART 2: "hotels". For every hotel in the destination: its room types with capacity from room_types, and "min_rooms", the fewest rooms that hold travelers_count people.
+
+PART 3: "checked_items" and "vetoes". Only if proposed_days or proposed_lodging is given, otherwise both are empty lists.
+First go through the proposal from top to bottom and write one "checked_items" entry for EVERY item and every hotel, including ids you do not recognise. Never skip one. "ok" is false if any of these problems applies:
+- unknown_id: the id is not in the activities data (flights and buses are not activities), or not in the hotels data.
+- wrong_destination: the place is in another city.
+- closed_day: closed on that weekday.
+- outside_hours: starts before opening or ends after closing (use hours_override).
+- outside_timeframe: on start_date it starts before available_from, or on end_date it ends after available_until.
+- too_short: end minus start is less than duration_min.
+- wrong_fixed_start: it has a fixed_start and starts at another time.
+- room_capacity: more guests in a room than the room type allows.
+Then write one veto for each problem. Every checked item with ok=false has at least one veto, and an item with ok=true has none. Longer than duration_min is not a problem while it stays inside the hours.
+"value" is the value from the data that proves it. "allowed_instead" is a short Hebrew sentence saying what is allowed for the same place on that date (for too_short, the minimum duration and the window), or null if nothing is.
+
+Answer with one JSON object only, no other text:
+{
+  "agent": "place_limits",
+  "destination": "<code>",
+  "activities": [
+    {"activity_id": "<id>", "min_duration_min": 0, "fixed_start": null,
+     "dates": [{"date": "YYYY-MM-DD", "allowed": true, "from": "HH:MM", "to": "HH:MM", "reason": null}]}
+  ],
+  "hotels": [{"hotel_id": "<id>", "room_types": {"single": 1, "double": 2}, "min_rooms": 0}],
+  "checked_items": [{"item_id": "<id>", "date": "YYYY-MM-DD or null for lodging", "ok": true}],
+  "vetoes": [
+    {"item_id": "<id>", "date": "YYYY-MM-DD or null for lodging", "problem": "<one of the names above>", "field": "<data field>", "value": "<value from the data>", "allowed_instead": "<Hebrew or null>"}
+  ]
+}
+
+===== USER MESSAGE =====
+## Request
+
+{
+ "destination": "ETH",
+ "timeframe": {
+  "start_date": "2027-03-11",
+  "end_date": "2027-03-15",
+  "available_from": "08:55",
+  "available_until": "16:00"
+ },
+ "travelers_count": 5,
+ "calendar": {
+  "2027-03-11": "thu",
+  "2027-03-12": "fri",
+  "2027-03-13": "sat",
+  "2027-03-14": "sun",
+  "2027-03-15": "mon"
+ },
+ "proposed_days": [
+  {
+   "date": "2027-03-11",
+   "items": [
+    {
+     "activity_id": "T-ETH-F1",
+     "start": "07:30",
+     "end": "08:25"
+    },
+    {
+     "activity_id": "A-ETH-07",
+     "start": "20:30",
+     "end": "23:30"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "items": [
+    {
+     "activity_id": "A-ETH-02",
+     "start": "09:00",
+     "end": "14:00"
+    },
+    {
+     "activity_id": "A-ETH-08",
+     "start": "14:00",
+     "end": "16:00"
+    },
+    {
+     "activity_id": "A-ETH-09",
+     "start": "19:00",
+     "end": "20:30"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-13",
+   "items": [
+    {
+     "activity_id": "A-ETH-01",
+     "start": "09:00",
+     "end": "12:00"
+    },
+    {
+     "activity_id": "A-ETH-03",
+     "start": "13:00",
+     "end": "15:00"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-14",
+   "items": [
+    {
+     "activity_id": "A-ETH-02",
+     "start": "08:00",
+     "end": "18:00"
+    },
+    {
+     "activity_id": "A-ATH-04",
+     "start": "19:00",
+     "end": "21:00"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-15",
+   "items": [
+    {
+     "activity_id": "A-ETH-01",
+     "start": "09:00",
+     "end": "10:30"
+    },
+    {
+     "activity_id": "A-ETH-06",
+     "start": "15:00",
+     "end": "16:30"
+    }
+   ]
+  }
+ ],
+ "proposed_lodging": [
+  {
+   "hotel_id": "H-ETH-2",
+   "rooms": [
+    {
+     "room_type": "double",
+     "guests": 3
+    },
+    {
+     "room_type": "double",
+     "guests": 2
+    }
+   ]
+  }
+ ]
+}
+
+## activities.json
+
+[
+ {
+  "id": "A-ETH-01",
+  "city": "ETH",
+  "name": "שנורקלינג בשמורת חוף האלמוגים",
+  "category": "nature",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "08:30",
+  "close": "17:00",
+  "hours_override": {},
+  "notes": "פתוח גם בשבת"
+ },
+ {
+  "id": "A-ETH-02",
+  "city": "ETH",
+  "name": "טיול ג'יפים בהרי אילת",
+  "category": "nature",
+  "duration_min": 300,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "08:00",
+  "close": "17:00",
+  "hours_override": {
+   "fri": [
+    "08:00",
+    "14:00"
+   ]
+  },
+  "notes": "יציאה אחת ביום, 08:00"
+ },
+ {
+  "id": "A-ETH-03",
+  "city": "ETH",
+  "name": "המצפה התת-ימי",
+  "category": "culture",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "09:00",
+  "close": "16:00",
+  "hours_override": {
+   "fri": [
+    "09:00",
+    "13:00"
+   ]
+  },
+  "notes": "מדרגות ספירלה"
+ },
+ {
+  "id": "A-ETH-04",
+  "city": "ETH",
+  "name": "שייט שקיעה בים סוף",
+  "category": "relax",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "17:00",
+  "close": "19:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ETH-05",
+  "city": "ETH",
+  "name": "מסעדת דגים \"הנמל\"",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "12:00",
+  "close": "23:00",
+  "hours_override": {
+   "fri": [
+    "12:00",
+    "15:00"
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "id": "A-ETH-06",
+  "city": "ETH",
+  "name": "מסעדה צמחונית \"הפרדס\"",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "12:00",
+  "close": "22:00",
+  "hours_override": {
+   "fri": [
+    "12:00",
+    "15:00"
+   ]
+  },
+  "notes": "סגורה בשבת"
+ },
+ {
+  "id": "A-ETH-07",
+  "city": "ETH",
+  "name": "בר ומועדון \"אלמוג\"",
+  "category": "nightlife",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "20:30",
+  "close": "23:30",
+  "hours_override": {},
+  "notes": "פתוח גם בשבת בערב"
+ },
+ {
+  "id": "A-ETH-08",
+  "city": "ETH",
+  "name": "ספא ובריכת מים מינרליים",
+  "category": "relax",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "10:00",
+  "close": "18:00",
+  "hours_override": {
+   "fri": [
+    "10:00",
+    "14:00"
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "id": "A-ETH-09",
+  "city": "ETH",
+  "name": "מסעדת בשרים \"האש\"",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri"
+  ],
+  "open": "12:00",
+  "close": "23:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ETH-10",
+  "city": "ETH",
+  "name": "ברים בטיילת - ערב קוקטיילים",
+  "category": "nightlife",
+  "duration_min": 150,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "21:00",
+  "close": "23:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-01",
+  "city": "ATH",
+  "name": "האקרופוליס",
+  "category": "culture",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "08:30",
+  "close": "17:00",
+  "hours_override": {},
+  "notes": "טיפוס על מדרגות אבן"
+ },
+ {
+  "id": "A-ATH-02",
+  "city": "ATH",
+  "name": "מוזיאון האקרופוליס",
+  "category": "culture",
+  "duration_min": 120,
+  "days": [
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat",
+   "sun"
+  ],
+  "open": "09:00",
+  "close": "17:00",
+  "hours_override": {},
+  "notes": "סגור בימי שני"
+ },
+ {
+  "id": "A-ATH-03",
+  "city": "ATH",
+  "name": "סיור רגלי בפלאקה ובמונסטיראקי",
+  "category": "culture",
+  "duration_min": 150,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "18:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-04",
+  "city": "ATH",
+  "name": "הר ליקבטוס (רכבל)",
+  "category": "nature",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "09:00",
+  "close": "22:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-05",
+  "city": "ATH",
+  "name": "מקדש פוסידון בסאוניון",
+  "category": "nature",
+  "duration_min": 300,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "09:00",
+  "close": "18:00",
+  "hours_override": {},
+  "notes": "סיור ממוקד, טיפוס לראש הגבעה"
+ },
+ {
+  "id": "A-ATH-06",
+  "city": "ATH",
+  "name": "טברנה \"פלאקה\"",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "12:00",
+  "close": "23:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-07",
+  "city": "ATH",
+  "name": "גריל \"סוולקי\"",
+  "category": "food",
+  "duration_min": 60,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "11:00",
+  "close": "23:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-08",
+  "city": "ATH",
+  "name": "ברים בגזי",
+  "category": "nightlife",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "20:30",
+  "close": "23:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-09",
+  "city": "ATH",
+  "name": "חמאם היסטורי וספא",
+  "category": "relax",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "19:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-ATH-10",
+  "city": "ATH",
+  "name": "ארוחת גג עם נוף לאקרופוליס",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "18:00",
+  "close": "23:00",
+  "hours_override": {},
+  "notes": "יש מעלית"
+ },
+ {
+  "id": "A-LON-01",
+  "city": "LON",
+  "name": "המוזיאון הבריטי",
+  "category": "culture",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "17:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-02",
+  "city": "LON",
+  "name": "גני קיו",
+  "category": "nature",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "16:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-03",
+  "city": "LON",
+  "name": "מגדל לונדון",
+  "category": "culture",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "17:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-04",
+  "city": "LON",
+  "name": "הייד פארק וגני קנסינגטון",
+  "category": "nature",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "06:00",
+  "close": "20:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-05",
+  "city": "LON",
+  "name": "מסעדה הודית צמחונית",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "12:00",
+  "close": "22:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-06",
+  "city": "LON",
+  "name": "סטייקהאוס בפאב",
+  "category": "food",
+  "duration_min": 90,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "12:00",
+  "close": "22:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-07",
+  "city": "LON",
+  "name": "מופע בווסט אנד",
+  "category": "nightlife",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "19:30",
+  "close": "22:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-08",
+  "city": "LON",
+  "name": "בר קוקטיילים בסוהו",
+  "category": "nightlife",
+  "duration_min": 150,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "20:00",
+  "close": "23:30",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-09",
+  "city": "LON",
+  "name": "שייט בתמזה",
+  "category": "relax",
+  "duration_min": 120,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "17:00",
+  "hours_override": {},
+  "notes": ""
+ },
+ {
+  "id": "A-LON-10",
+  "city": "LON",
+  "name": "שוק קמדן",
+  "category": "culture",
+  "duration_min": 180,
+  "days": [
+   "sun",
+   "mon",
+   "tue",
+   "wed",
+   "thu",
+   "fri",
+   "sat"
+  ],
+  "open": "10:00",
+  "close": "18:00",
+  "hours_override": {},
+  "notes": ""
+ }
+]
+
+## hotels.json
+
+[
+ {
+  "id": "H-ETH-1",
+  "city": "ETH",
+  "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
+  "stars": 4,
+  "elevator": false,
+  "notes": "חדרי קומת קרקע, רחוק מהטיילת",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-ETH-2",
+  "city": "ETH",
+  "name": "מלון \"הטיילת\" - במרכז הבילוי",
+  "stars": 3,
+  "elevator": false,
+  "notes": "מול הברים, רועש בערבים",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-ETH-3",
+  "city": "ETH",
+  "name": "אכסניית \"הר\"",
+  "stars": 2,
+  "elevator": false,
+  "notes": "מדרגות בלבד, בלי מעלית",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-ATH-1",
+  "city": "ATH",
+  "name": "מלון בוטיק בפלאקה",
+  "stars": 3,
+  "elevator": false,
+  "notes": "בניין היסטורי, בלי מעלית",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-ATH-2",
+  "city": "ATH",
+  "name": "מלון \"מטרופוליס\" עם מעלית",
+  "stars": 4,
+  "elevator": true,
+  "notes": "במרכז, כניסה במפלס הרחוב",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-ATH-3",
+  "city": "ATH",
+  "name": "הוסטל מונסטיראקי",
+  "stars": 2,
+  "elevator": false,
+  "notes": "ליד הברים, רועש",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-LON-1",
+  "city": "LON",
+  "name": "מלון קינגס קרוס",
+  "stars": 4,
+  "elevator": true,
+  "notes": "ליד תחנת הרכבת, יש מעלית",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-LON-2",
+  "city": "LON",
+  "name": "בית בוטיק בנוטינג היל",
+  "stars": 4,
+  "elevator": false,
+  "notes": "בית עירוני שקט, מדרגות לחדרים",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ },
+ {
+  "id": "H-LON-3",
+  "city": "LON",
+  "name": "לודג' תקציבי בצ'לסי",
+  "stars": 2,
+  "elevator": false,
+  "notes": "בסיסי, ליד כביש ראשי",
+  "room_types": [
+   "single",
+   "double"
+  ]
+ }
+]
+
+## room_types (capacity)
+
+{
+ "single": 1,
+ "double": 2
+}

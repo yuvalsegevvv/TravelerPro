@@ -1,0 +1,14 @@
+67/80 checks match the data
+✗ A-ATH-01 2027-03-14 (sun): agent blocked, data ('11:30', '17:00')
+✗ A-ATH-02 2027-03-14 (sun): agent blocked, data ('11:30', '17:00')
+✗ A-ATH-03 2027-03-14 (sun): agent blocked, data ('11:30', '18:00')
+✗ A-ATH-04 2027-03-14 (sun): agent blocked, data ('11:30', '22:00')
+✗ A-ATH-05 2027-03-14 (sun): agent blocked, data ('11:30', '18:00')
+✗ A-ATH-06 2027-03-14 (sun): agent blocked, data ('12:00', '23:00')
+✗ A-ATH-07 2027-03-14 (sun): agent blocked, data ('11:30', '23:00')
+✗ A-ATH-07 2027-03-18 (thu): agent blocked, data ('11:00', '12:15')
+✗ A-ATH-08 2027-03-14 (sun): agent blocked, data ('20:30', '23:30')
+✗ A-ATH-08 2027-03-18 (thu): agent ('20:30', '23:30'), data blocked
+✗ A-ATH-09 2027-03-14 (sun): agent blocked, data ('11:30', '19:00')
+✗ A-ATH-10 2027-03-14 (sun): agent blocked, data ('18:00', '23:00')
+✗ A-ATH-10 2027-03-18 (thu): agent ('18:00', '23:00'), data blocked

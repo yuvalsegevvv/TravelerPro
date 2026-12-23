@@ -1,0 +1,20 @@
+{
+  "destination": "LON",
+  "timeframe": { "start_date": "2027-03-14", "end_date": "2027-03-18", "available_from": "14:00", "available_until": "12:30" },
+  "travelers_count": 3,
+  "proposed_days": [
+    { "date": "2027-03-14", "items": [
+      { "activity_id": "A-LON-02", "start": "14:00", "end": "17:00" },
+      { "activity_id": "A-LON-07", "start": "19:30", "end": "22:30" }
+    ] },
+    { "date": "2027-03-16", "items": [
+      { "activity_id": "A-LON-04", "start": "07:00", "end": "10:00" },
+      { "activity_id": "H-LON-1", "start": "12:00", "end": "13:00" }
+    ] },
+    { "date": "2027-03-18", "items": [
+      { "activity_id": "A-LON-04", "start": "09:30", "end": "12:30" },
+      { "activity_id": "A-LON-09", "start": "11:00", "end": "13:00" }
+    ] }
+  ],
+  "proposed_lodging": [ { "hotel_id": "H-ETH-1", "rooms": [ { "room_type": "double", "guests": 2 } ] } ]
+}

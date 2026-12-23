@@ -1,0 +1,7 @@
+91/97 checks match the data
+✗ checked_items ('A-ETH-07', '2027-03-11'): agent False, data True
+✗ checked_items ('A-ETH-09', '2027-03-12'): agent False, data True
+✗ checked_items ('A-ETH-01', '2027-03-13'): agent False, data True
+✗ wrong veto: ('A-ETH-01', '2027-03-13', 'closed_day')
+✗ wrong veto: ('A-ETH-07', '2027-03-11', 'outside_timeframe')
+✗ wrong veto: ('A-ETH-09', '2027-03-12', 'outside_timeframe')

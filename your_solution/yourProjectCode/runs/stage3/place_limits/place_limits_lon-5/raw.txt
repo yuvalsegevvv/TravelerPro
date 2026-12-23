@@ -1,0 +1,33 @@
+{
+  "blocked": [
+    {"activity_id": "A-LON-01", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 150 דקות, פחות מאורך המינימלי של 180 דקות."},
+    {"activity_id": "A-LON-02", "date": "2027-03-14", "reason": "חלון הזמן הפתוח הוא 150 דקות, פחות מאורך המינימלי של 180 דקות."},
+    {"activity_id": "A-LON-02", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 150 דקות, פחות מאורך המינימלי של 180 דקות."},
+    {"activity_id": "A-LON-03", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 150 דקות, פחות מאורך המינימלי של 180 דקות."},
+    {"activity_id": "A-LON-05", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 30 דקות, פחות מאורך המינימלי של 90 דקות."},
+    {"activity_id": "A-LON-06", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 30 דקות, פחות מאורך המינימלי של 90 דקות."},
+    {"activity_id": "A-LON-07", "date": "2027-03-18", "reason": "אין חלון פתוח ביום זה (0 דקות), פחות מאורך המינימלי של 180 דקות."},
+    {"activity_id": "A-LON-08", "date": "2027-03-18", "reason": "אין חלון פתוח ביום זה (0 דקות), פחות מאורך המינימלי של 150 דקות."},
+    {"activity_id": "A-LON-10", "date": "2027-03-18", "reason": "חלון הזמן הפתוח הוא 150 דקות, פחות מאורך המינימלי של 180 דקות."}
+  ],
+  "hotels": [
+    {"hotel_id": "H-LON-1", "room_types": {"single": 1, "double": 2}, "min_rooms": 2},
+    {"hotel_id": "H-LON-2", "room_types": {"single": 1, "double": 2}, "min_rooms": 2},
+    {"hotel_id": "H-LON-3", "room_types": {"single": 1, "double": 2}, "min_rooms": 2}
+  ],
+  "checked_items": [
+    {"n": 1, "ok": false},
+    {"n": 2, "ok": true},
+    {"n": 3, "ok": true},
+    {"n": 4, "ok": false},
+    {"n": 5, "ok": true},
+    {"n": 6, "ok": false},
+    {"n": 7, "ok": false}
+  ],
+  "vetoes": [
+    {"n": 1, "problem": "outside_hours", "field": "close", "value": "16:30", "allowed_instead": "המקום פתוח ביום זה בין 14:00 ל-16:30 בלבד (150 דקות)."},
+    {"n": 4, "problem": "unknown_id", "field": "found_in_activities", "value": false, "allowed_instead": null},
+    {"n": 6, "problem": "outside_timeframe", "field": "available_until", "value": "12:30", "allowed_instead": "ביום זה החלון המותר הוא 10:00 עד 12:30 בלבד (150 דקות)."},
+    {"n": 7, "problem": "wrong_destination", "field": "city", "value": "ETH", "allowed_instead": null}
+  ]
+}

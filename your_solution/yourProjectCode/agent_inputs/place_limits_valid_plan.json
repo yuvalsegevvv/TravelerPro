@@ -1,0 +1,30 @@
+{
+  "destination": "ETH",
+  "timeframe": { "start_date": "2027-03-11", "end_date": "2027-03-15", "available_from": "08:55", "available_until": "16:00" },
+  "travelers_count": 5,
+  "proposed_days": [
+    { "date": "2027-03-11", "items": [
+      { "activity_id": "A-ETH-08", "start": "10:00", "end": "13:00" },
+      { "activity_id": "A-ETH-04", "start": "17:00", "end": "19:00" },
+      { "activity_id": "A-ETH-10", "start": "21:00", "end": "23:30" }
+    ] },
+    { "date": "2027-03-12", "items": [
+      { "activity_id": "A-ETH-02", "start": "08:00", "end": "13:00" },
+      { "activity_id": "A-ETH-06", "start": "13:30", "end": "15:00" },
+      { "activity_id": "A-ETH-09", "start": "21:30", "end": "23:00" }
+    ] },
+    { "date": "2027-03-13", "items": [
+      { "activity_id": "A-ETH-01", "start": "08:30", "end": "17:00" },
+      { "activity_id": "A-ETH-07", "start": "20:30", "end": "23:30" }
+    ] },
+    { "date": "2027-03-15", "items": [
+      { "activity_id": "A-ETH-03", "start": "09:00", "end": "11:00" },
+      { "activity_id": "A-ETH-05", "start": "14:30", "end": "16:00" }
+    ] }
+  ],
+  "proposed_lodging": [
+    { "hotel_id": "H-ETH-1", "rooms": [
+      { "room_type": "double", "guests": 2 }, { "room_type": "double", "guests": 1 }, { "room_type": "double", "guests": 2 }
+    ] }
+  ]
+}

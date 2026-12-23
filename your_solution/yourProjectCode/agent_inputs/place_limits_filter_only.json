@@ -1,0 +1,5 @@
+{
+  "destination": "ETH",
+  "timeframe": { "start_date": "2027-03-11", "end_date": "2027-03-15", "available_from": "18:55", "available_until": "09:00" },
+  "travelers_count": 5
+}

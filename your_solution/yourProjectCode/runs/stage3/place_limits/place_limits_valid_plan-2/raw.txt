@@ -1,0 +1,34 @@
+{
+  "blocked": [
+    {"activity_id": "A-ETH-02", "date": "2027-03-11", "reason": "שעת התחלה קבועה 08:00 לפני תחילת החלון 08:55"},
+    {"activity_id": "A-ETH-02", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-03", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-04", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-04", "date": "2027-03-15", "reason": "window_min 0 קטן ממשך הפעילות 120"},
+    {"activity_id": "A-ETH-05", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-06", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-07", "date": "2027-03-15", "reason": "window_min 0 קטן ממשך הפעילות 180"},
+    {"activity_id": "A-ETH-08", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-09", "date": "2027-03-13", "reason": "המקום סגור כל היום (closed_all_day)"},
+    {"activity_id": "A-ETH-10", "date": "2027-03-15", "reason": "window_min 0 קטן ממשך הפעילות 150"}
+  ],
+  "hotels": [
+    {"hotel_id": "H-ETH-1", "room_types": {"single": 1, "double": 2}, "min_rooms": 3},
+    {"hotel_id": "H-ETH-2", "room_types": {"single": 1, "double": 2}, "min_rooms": 3},
+    {"hotel_id": "H-ETH-3", "room_types": {"single": 1, "double": 2}, "min_rooms": 3}
+  ],
+  "checked_items": [
+    {"n": 1, "ok": true},
+    {"n": 2, "ok": true},
+    {"n": 3, "ok": true},
+    {"n": 4, "ok": true},
+    {"n": 5, "ok": true},
+    {"n": 6, "ok": true},
+    {"n": 7, "ok": true},
+    {"n": 8, "ok": true},
+    {"n": 9, "ok": true},
+    {"n": 10, "ok": true},
+    {"n": 11, "ok": true}
+  ],
+  "vetoes": []
+}

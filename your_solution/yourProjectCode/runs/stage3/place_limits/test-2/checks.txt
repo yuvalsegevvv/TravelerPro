@@ -1,0 +1,2 @@
+93/94 checks match the data
+✗ A-ETH-02 2027-03-12 (fri): agent blocked, data ('08:00', '14:00')

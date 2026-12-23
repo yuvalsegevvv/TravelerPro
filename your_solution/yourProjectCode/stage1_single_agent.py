@@ -11,8 +11,9 @@ The model runs through the Claude Code CLI in print mode, so it uses your Claude
 
 One call per run: no tools, skills or MCP connections, and the validator's result is never fed back.
 
-    python stage1_single_agent.py                    # s2 and s3, simple prompt, Haiku 4.5
+    python stage1_single_agent.py                    # s2 and s3, simple prompt, Haiku 5.5
     python stage1_single_agent.py --prompt example   # the earlier prompt, with the example plan
+    python stage1_single_agent.py --model claude-haiku-4-5 --effort none   # as in the recorded stage 1 failures
     python stage1_single_agent.py s3 --runs 3 --model haiku --effort low
 """
 from __future__ import annotations
@@ -121,8 +122,8 @@ def main(argv=None):
     ap.add_argument("scenarios", nargs="*", default=["s2", "s3"])
     ap.add_argument("--runs", type=int, default=1, help="runs per scenario (the model is not deterministic)")
     ap.add_argument("--prompt", choices=PROMPTS, default="simple")
-    ap.add_argument("--model", default="claude-haiku-4-5")
-    ap.add_argument("--effort", default="none", help='low..max, or "none" to leave it out (Haiku 4.5 has no effort setting)')
+    ap.add_argument("--model", default="claude-haiku-5-5")
+    ap.add_argument("--effort", default="low", help='low..max, or "none" to leave it out (Haiku 4.5 has no effort setting)')
     ap.add_argument("--timeout", type=int, default=900)
     a = ap.parse_args(argv)
     for sid in a.scenarios:

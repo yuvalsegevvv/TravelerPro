@@ -1,0 +1,26 @@
+{
+  "destination": "ATH",
+  "timeframe": {
+    "start_date": "2027-03-14",
+    "end_date": "2027-03-18",
+    "available_from": "11:30",
+    "available_until": "12:15"
+  },
+  "travelers_count": 4,
+  "proposed_days": [
+    { "date": "2027-03-15", "items": [
+      { "activity_id": "A-ATH-02", "start": "10:00", "end": "12:00" },
+      { "activity_id": "A-ATH-06", "start": "13:00", "end": "14:30" }
+    ] },
+    { "date": "2027-03-18", "items": [
+      { "activity_id": "A-ATH-04", "start": "09:00", "end": "11:00" },
+      { "activity_id": "A-ATH-07", "start": "11:30", "end": "12:30" }
+    ] }
+  ],
+  "proposed_lodging": [
+    { "hotel_id": "H-ATH-2", "rooms": [
+      { "room_type": "double", "guests": 2 },
+      { "room_type": "double", "guests": 2 }
+    ] }
+  ]
+}

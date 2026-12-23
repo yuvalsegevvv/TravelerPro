@@ -1,0 +1,28 @@
+```json
+{
+  "blocked": [
+    {"activity_id": "A-ATH-02", "date": "2027-03-15", "reason": "סגור כל היום"},
+    {"activity_id": "A-ATH-03", "date": "2027-03-18", "reason": "חלון קצר: 135 דקות"},
+    {"activity_id": "A-ATH-05", "date": "2027-03-18", "reason": "חלון קצר: 195 דקות"},
+    {"activity_id": "A-ATH-06", "date": "2027-03-18", "reason": "חלון קצר: 15 דקות"},
+    {"activity_id": "A-ATH-08", "date": "2027-03-18", "reason": "חלון קצר: 0 דקות"},
+    {"activity_id": "A-ATH-10", "date": "2027-03-18", "reason": "חלון קצר: 0 דקות"}
+  ],
+  "hotels": [
+    {"hotel_id": "H-ATH-1", "room_types": {"single": 1, "double": 2}, "min_rooms": 2},
+    {"hotel_id": "H-ATH-2", "room_types": {"single": 1, "double": 2}, "min_rooms": 2},
+    {"hotel_id": "H-ATH-3", "room_types": {"single": 1, "double": 2}, "min_rooms": 2}
+  ],
+  "checked_items": [
+    {"item_id": "A-ATH-02", "date": "2027-03-15", "ok": false},
+    {"item_id": "A-ATH-06", "date": "2027-03-15", "ok": true},
+    {"item_id": "A-ATH-04", "date": "2027-03-18", "ok": true},
+    {"item_id": "A-ATH-07", "date": "2027-03-18", "ok": false},
+    {"item_id": "H-ATH-2", "date": null, "ok": true}
+  ],
+  "vetoes": [
+    {"item_id": "A-ATH-02", "date": "2027-03-15", "problem": "closed_day", "field": "closed_all_day", "value": true, "allowed_instead": null},
+    {"item_id": "A-ATH-07", "date": "2027-03-18", "problem": "outside_timeframe", "field": "available_until", "value": "12:15", "allowed_instead": "פתוח עד 12:15"}
+  ]
+}
+```

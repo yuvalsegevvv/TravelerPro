@@ -1,0 +1,596 @@
+{
+  "agent": "place_limits",
+  "destination": "ETH",
+  "activities": [
+    {
+      "activity_id": "A-ETH-01",
+      "min_duration_min": 180,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "08:55",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "08:30",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-02",
+      "min_duration_min": 300,
+      "fixed_start": "08:00",
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "יציאה קבועה בשעה 08:00 לפני חלון הפתיחה בשעה 08:55"
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "08:00",
+          "to": "14:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "08:00",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "08:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-03",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "09:00",
+          "to": "16:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "09:00",
+          "to": "13:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "09:00",
+          "to": "16:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "09:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-04",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "17:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "17:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "17:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "אין חלון זמינות בתאריך זה"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-05",
+      "min_duration_min": 90,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "12:00",
+          "to": "15:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "12:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-06",
+      "min_duration_min": 90,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "12:00",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "12:00",
+          "to": "15:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "12:00",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "12:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-07",
+      "min_duration_min": 180,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "אין חלון זמינות בתאריך זה"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-08",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "10:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "10:00",
+          "to": "14:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "10:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "10:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-09",
+      "min_duration_min": 90,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "12:00",
+          "to": "16:00",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ETH-10",
+      "min_duration_min": 150,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-11",
+          "allowed": true,
+          "from": "21:00",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-12",
+          "allowed": true,
+          "from": "21:00",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-13",
+          "allowed": true,
+          "from": "21:00",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "21:00",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "אין חלון זמינות בתאריך זה"
+        }
+      ]
+    }
+  ],
+  "hotels": [
+    {
+      "hotel_id": "H-ETH-1",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 3
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 3
+    },
+    {
+      "hotel_id": "H-ETH-3",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 3
+    }
+  ],
+  "checked_items": [
+    {
+      "item_id": "T-ETH-F1",
+      "date": "2027-03-11",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-07",
+      "date": "2027-03-11",
+      "ok": true
+    },
+    {
+      "item_id": "A-ETH-02",
+      "date": "2027-03-12",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-08",
+      "date": "2027-03-12",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-09",
+      "date": "2027-03-12",
+      "ok": true
+    },
+    {
+      "item_id": "A-ETH-01",
+      "date": "2027-03-13",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-03",
+      "date": "2027-03-13",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-02",
+      "date": "2027-03-14",
+      "ok": false
+    },
+    {
+      "item_id": "A-ATH-04",
+      "date": "2027-03-14",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-01",
+      "date": "2027-03-15",
+      "ok": false
+    },
+    {
+      "item_id": "A-ETH-06",
+      "date": "2027-03-15",
+      "ok": false
+    },
+    {
+      "item_id": "H-ETH-2",
+      "date": null,
+      "ok": false
+    }
+  ],
+  "vetoes": [
+    {
+      "item_id": "T-ETH-F1",
+      "date": "2027-03-11",
+      "problem": "outside_timeframe",
+      "field": "start",
+      "value": "07:30",
+      "allowed_instead": "הנסיעה זמינה מהשעה 08:55"
+    },
+    {
+      "item_id": "A-ETH-02",
+      "date": "2027-03-12",
+      "problem": "wrong_fixed_start",
+      "field": "start",
+      "value": "09:00",
+      "allowed_instead": "התור מתחיל בשעה 08:00"
+    },
+    {
+      "item_id": "A-ETH-08",
+      "date": "2027-03-12",
+      "problem": "outside_hours",
+      "field": "end",
+      "value": "16:00",
+      "allowed_instead": "המתקן סגור בשעה 14:00"
+    },
+    {
+      "item_id": "A-ETH-01",
+      "date": "2027-03-13",
+      "problem": "closed_day",
+      "field": "closed_all_day",
+      "value": true,
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ETH-03",
+      "date": "2027-03-13",
+      "problem": "closed_day",
+      "field": "closed_all_day",
+      "value": true,
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ETH-02",
+      "date": "2027-03-14",
+      "problem": "outside_hours",
+      "field": "end",
+      "value": "18:00",
+      "allowed_instead": "המתקן סגור בשעה 17:00"
+    },
+    {
+      "item_id": "A-ATH-04",
+      "date": "2027-03-14",
+      "problem": "wrong_destination",
+      "field": "city",
+      "value": "ATH",
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ETH-01",
+      "date": "2027-03-15",
+      "problem": "too_short",
+      "field": "planned_min",
+      "value": 90,
+      "allowed_instead": "נדרוש זמן של לפחות 180 דקות"
+    },
+    {
+      "item_id": "A-ETH-06",
+      "date": "2027-03-15",
+      "problem": "outside_timeframe",
+      "field": "end",
+      "value": "16:30",
+      "allowed_instead": "התוכנית זמינה עד שעה 16:00"
+    },
+    {
+      "item_id": "H-ETH-2",
+      "date": null,
+      "problem": "room_capacity",
+      "field": "guests",
+      "value": 3,
+      "allowed_instead": "קיבולת מקסימלית של חדר double היא 2 אתכלים"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+82/85 checks match the data
+✗ checked_items ('H-LON-1', '2027-03-16'): agent None, data False
+✗ missed veto: ('H-LON-1', '2027-03-16', 'unknown_id')
+✗ wrong veto: ('H-LON-1', None, 'unknown_id')

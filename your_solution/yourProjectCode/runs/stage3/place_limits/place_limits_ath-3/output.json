@@ -1,0 +1,513 @@
+{
+  "agent": "place_limits",
+  "destination": "ATH",
+  "activities": [
+    {
+      "activity_id": "A-ATH-01",
+      "min_duration_min": 180,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "08:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": true,
+          "from": "08:30",
+          "to": "12:15",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-02",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור כל היום"
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "09:00",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "09:00",
+          "to": "17:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": true,
+          "from": "09:00",
+          "to": "12:15",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-03",
+      "min_duration_min": 150,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "10:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "10:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "10:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "חלון קצר מדי: 135 דקות במקום 150"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-04",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "09:00",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "09:00",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "09:00",
+          "to": "22:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": true,
+          "from": "09:00",
+          "to": "12:15",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-05",
+      "min_duration_min": 300,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "09:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "09:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "09:00",
+          "to": "18:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "חלון קצר מדי: 195 דקות במקום 300"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-06",
+      "min_duration_min": 90,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "12:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "חלון קצר מדי: 15 דקות במקום 90"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-07",
+      "min_duration_min": 60,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "11:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "11:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "11:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": true,
+          "from": "11:00",
+          "to": "12:15",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-08",
+      "min_duration_min": 180,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "20:30",
+          "to": "23:30",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור ביום זה"
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-09",
+      "min_duration_min": 120,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "11:30",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "10:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "10:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "10:00",
+          "to": "19:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": true,
+          "from": "10:00",
+          "to": "12:15",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "activity_id": "A-ATH-10",
+      "min_duration_min": 90,
+      "fixed_start": null,
+      "dates": [
+        {
+          "date": "2027-03-14",
+          "allowed": true,
+          "from": "18:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-15",
+          "allowed": true,
+          "from": "18:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-16",
+          "allowed": true,
+          "from": "18:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-17",
+          "allowed": true,
+          "from": "18:00",
+          "to": "23:00",
+          "reason": null
+        },
+        {
+          "date": "2027-03-18",
+          "allowed": false,
+          "from": null,
+          "to": null,
+          "reason": "סגור ביום זה"
+        }
+      ]
+    }
+  ],
+  "hotels": [
+    {
+      "hotel_id": "H-ATH-1",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 2
+    },
+    {
+      "hotel_id": "H-ATH-2",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 2
+    },
+    {
+      "hotel_id": "H-ATH-3",
+      "room_types": {
+        "single": 1,
+        "double": 2
+      },
+      "min_rooms": 2
+    }
+  ],
+  "checked_items": [
+    {
+      "item_id": "A-ATH-02",
+      "date": "2027-03-15",
+      "ok": false
+    },
+    {
+      "item_id": "A-ATH-06",
+      "date": "2027-03-15",
+      "ok": false
+    },
+    {
+      "item_id": "A-ATH-04",
+      "date": "2027-03-18",
+      "ok": false
+    },
+    {
+      "item_id": "A-ATH-07",
+      "date": "2027-03-18",
+      "ok": false
+    },
+    {
+      "item_id": "H-ATH-2",
+      "date": null,
+      "ok": true
+    }
+  ],
+  "vetoes": [
+    {
+      "item_id": "A-ATH-02",
+      "date": "2027-03-15",
+      "problem": "closed_day",
+      "field": "closed_all_day",
+      "value": true,
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ATH-06",
+      "date": "2027-03-15",
+      "problem": "outside_timeframe",
+      "field": "available_until",
+      "value": "12:15",
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ATH-04",
+      "date": "2027-03-18",
+      "problem": "outside_timeframe",
+      "field": "available_from",
+      "value": "11:30",
+      "allowed_instead": null
+    },
+    {
+      "item_id": "A-ATH-07",
+      "date": "2027-03-18",
+      "problem": "outside_timeframe",
+      "field": "available_until",
+      "value": "12:15",
+      "allowed_instead": null
+    }
+  ]
+}

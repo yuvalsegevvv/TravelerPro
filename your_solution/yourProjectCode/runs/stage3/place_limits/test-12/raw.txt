@@ -1,0 +1,45 @@
+{
+  "blocked": [
+    {"activity_id": "A-ETH-02", "date": "2027-03-11", "reason": "שעת ההתחלה הקבועה 08:00 לפני תחילת החלון 08:55"},
+    {"activity_id": "A-ETH-02", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-03", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-04", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-04", "date": "2027-03-15", "reason": "אורך החלון 0 דקות, פחות מ-120 דקות הנדרשות"},
+    {"activity_id": "A-ETH-05", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-06", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-07", "date": "2027-03-15", "reason": "אורך החלון 0 דקות, פחות מ-180 דקות הנדרשות"},
+    {"activity_id": "A-ETH-08", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-09", "date": "2027-03-13", "reason": "הפעילות סגורה כל היום"},
+    {"activity_id": "A-ETH-10", "date": "2027-03-15", "reason": "אורך החלון 0 דקות, פחות מ-150 דקות הנדרשות"}
+  ],
+  "hotels": [
+    {"hotel_id": "H-ETH-1", "room_types": {"single": 1, "double": 2}, "min_rooms": 3},
+    {"hotel_id": "H-ETH-2", "room_types": {"single": 1, "double": 2}, "min_rooms": 3},
+    {"hotel_id": "H-ETH-3", "room_types": {"single": 1, "double": 2}, "min_rooms": 3}
+  ],
+  "checked_items": [
+    {"item_id": "T-ETH-F1", "date": "2027-03-11", "ok": false},
+    {"item_id": "A-ETH-07", "date": "2027-03-11", "ok": true},
+    {"item_id": "A-ETH-02", "date": "2027-03-12", "ok": false},
+    {"item_id": "A-ETH-08", "date": "2027-03-12", "ok": false},
+    {"item_id": "A-ETH-09", "date": "2027-03-12", "ok": true},
+    {"item_id": "A-ETH-01", "date": "2027-03-13", "ok": true},
+    {"item_id": "A-ETH-03", "date": "2027-03-13", "ok": false},
+    {"item_id": "A-ETH-02", "date": "2027-03-14", "ok": false},
+    {"item_id": "A-ATH-04", "date": "2027-03-14", "ok": false},
+    {"item_id": "A-ETH-01", "date": "2027-03-15", "ok": false},
+    {"item_id": "A-ETH-06", "date": "2027-03-15", "ok": false},
+    {"item_id": "H-ETH-2", "date": null, "ok": false}
+  ],
+  "vetoes": [
+    {"item_id": "T-ETH-F1", "date": "2027-03-11", "problem": "unknown_id", "field": "found_in_activities", "value": "false", "allowed_instead": null},
+    {"item_id": "A-ETH-02", "date": "2027-03-12", "problem": "wrong_fixed_start", "field": "start", "value": "09:00 (נדרש 08:00)", "allowed_instead": "מותר להתחיל רק ב-08:00"},
+    {"item_id": "A-ETH-08", "date": "2027-03-12", "problem": "outside_hours", "field": "end", "value": "16:00 (סגירה 14:00)", "allowed_instead": "מותר בין 10:00 ל-14:00 בלבד"},
+    {"item_id": "A-ETH-03", "date": "2027-03-13", "problem": "closed_day", "field": "closed_all_day", "value": "true", "allowed_instead": null},
+    {"item_id": "A-ETH-02", "date": "2027-03-14", "problem": "outside_hours", "field": "end", "value": "18:00 (סגירה 17:00)", "allowed_instead": "מותר להתחיל ב-08:00 ולסיים עד 17:00"},
+    {"item_id": "A-ATH-04", "date": "2027-03-14", "problem": "wrong_destination", "field": "city", "value": "ATH", "allowed_instead": null},
+    {"item_id": "A-ETH-01", "date": "2027-03-15", "problem": "too_short", "field": "planned_min", "value": "90 (נדרש 180)", "allowed_instead": "משך של לפחות 180 דקות בחלון 08:30–16:00"},
+    {"item_id": "A-ETH-06", "date": "2027-03-15", "problem": "outside_timeframe", "field": "end", "value": "16:30 (עד 16:00)", "allowed_instead": "הסיום חייב להיות עד 16:00"},
+    {"item_id": "H-ETH-2", "date": null, "problem": "room_capacity", "field": "rooms.guests", "value": "3 (קיבולת 2)", "allowed_instead": "בחדר זוגי מותרים עד 2 אורחים; ל-5 מטיילים נדרשים לפחות 3 חדרים"}
+  ]
+}

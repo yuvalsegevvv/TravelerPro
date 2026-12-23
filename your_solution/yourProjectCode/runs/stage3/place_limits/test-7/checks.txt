@@ -1,0 +1,3 @@
+92/94 checks match the data
+✗ checked_items ('T-ETH-F1', '2027-03-11'): agent True, data False
+✗ missed veto: ('T-ETH-F1', '2027-03-11', 'unknown_id')
