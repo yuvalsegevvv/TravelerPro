@@ -1,0 +1,9 @@
+{
+  "seconds": 180,
+  "calls": 9,
+  "cost_usd": 0.0831,
+  "decisions": [
+    "budget=23000",
+    "destination=LON"
+  ]
+}

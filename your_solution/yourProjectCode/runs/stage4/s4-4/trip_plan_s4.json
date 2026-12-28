@@ -1,0 +1,182 @@
+{
+  "scenario_id": "s4",
+  "status": "feasible",
+  "destination": "LON",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-LON-F2",
+      "date": "2027-03-07",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-LON-R2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-LON-2",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-LON-3",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "dana"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-07",
+      "items": []
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-LON-01",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-LON-08",
+          "start": "20:00",
+          "end": "22:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-LON-10",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-LON-05",
+          "start": "13:30",
+          "end": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-LON-04",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": []
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "traveler_id": "ran",
+      "issue": "רן לא משתתף בארוחה הצמחונית במסעדה ההודית, שאליה מצטרפים שאר החברים.",
+      "decision": "לרן נקבעו רק פעילויות חינמיות בבוקר, ולא נוספה לו ארוחה.",
+      "reason": "התקציב הקבוצתי לא מספיק לכולם יחד בארוחה, לצד הפעילות הלילית של איתי."
+    }
+  ],
+  "budget": {
+    "total": 22955,
+    "by_category": {
+      "transport": 13500,
+      "lodging": 6600,
+      "activities": 730,
+      "documents": 375,
+      "local_transport": 1750
+    }
+  }
+}

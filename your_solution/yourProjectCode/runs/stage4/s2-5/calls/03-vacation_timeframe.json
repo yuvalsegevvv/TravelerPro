@@ -1,0 +1,12 @@
+{
+ "agent": "vacation_timeframe",
+ "part": "",
+ "attempt": 1,
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "seconds": 7.5,
+ "cost_usd": 0.00062399,
+ "error": null,
+ "message": "## Request\n\n{\"trip\": {\"start_date\": \"2027-03-11\", \"end_date\": \"2027-03-15\"}, \"group_budget_ils\": 17500, \"personal_caps\": {\"ran\": 3200}, \"abroad_only\": false, \"client_destination\": \"ATH\", \"travelers\": [{\"traveler_id\": \"noa\", \"passport_expires\": \"2030-08-01\"}, {\"traveler_id\": \"dana\", \"passport_expires\": \"2031-02-15\"}, {\"traveler_id\": \"itai\", \"passport_expires\": \"2029-11-30\"}, {\"traveler_id\": \"ran\", \"passport_expires\": \"2030-05-10\"}]}\n\n## destination_facts\n\n[{\"code\": \"ATH\", \"name\": \"אתונה\", \"abroad\": true, \"passport_must_be_valid_until\": \"2027-06-15\", \"documents\": [], \"pairs\": [{\"outbound\": \"T-ATH-F1\", \"return\": \"T-ATH-R1\", \"available_from\": \"10:15\", \"available_until\": \"06:30\", \"travel_per_person_ils\": 1425, \"min_total_ils\": 8100, \"min_per_person_ils\": 2025}, {\"outbound\": \"T-ATH-F1\", \"return\": \"T-ATH-R2\", \"available_from\": \"10:15\", \"available_until\": \"15:30\", \"travel_per_person_ils\": 1475, \"min_total_ils\": 8300, \"min_per_person_ils\": 2075}, {\"outbound\": \"T-ATH-F2\", \"return\": \"T-ATH-R1\", \"available_from\": \"17:45\", \"available_until\": \"06:30\", \"travel_per_person_ils\": 1475, \"min_total_ils\": 8300, \"min_per_person_ils\": 2075}, {\"outbound\": \"T-ATH-F2\", \"return\": \"T-ATH-R2\", \"available_from\": \"17:45\", \"available_until\": \"15:30\", \"travel_per_person_ils\": 1525, \"min_total_ils\": 8500, \"min_per_person_ils\": 2125}]}]",
+ "reply": "```json\n{\n  \"destinations\": [{\"code\": \"ATH\", \"ok\": true, \"problems\": [], \"reason\": null}],\n  \"destination\": \"ATH\",\n  \"outbound\": \"T-ATH-F1\",\n  \"return\": \"T-ATH-R2\",\n  \"why\": \"נבחרה אתונה כיעד שביקשת, והיא עומדת בכל התנאים. הזוג F1 ו-R2 הוא הזוג עם השהייה הארוכה ביותר, והוא משאיר 9,200 ש\\\"ח מתקציב הקבוצה ו-1,125 ש\\\"ח מהתקרה של ran, שזה יותר מ-20% משניהם.\"\n}\n```"
+}

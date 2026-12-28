@@ -1,0 +1,12 @@
+{
+ "agent": "people_limits",
+ "part": "budget",
+ "attempt": 1,
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "seconds": 3.0,
+ "cost_usd": 0.00031610000000000004,
+ "error": null,
+ "message": "## Sums\n\n{\"total_ils\": 16360, \"group_budget_ils\": 17000, \"travelers\": [{\"traveler_id\": \"noa\", \"cost_ils\": 4100, \"cap_ils\": null}, {\"traveler_id\": \"dana\", \"cost_ils\": 3980, \"cap_ils\": null}, {\"traveler_id\": \"itai\", \"cost_ils\": 4080, \"cap_ils\": null}, {\"traveler_id\": \"ran\", \"cost_ils\": 4200, \"cap_ils\": 4500}]}",
+ "reply": "{\"ok\": true, \"vetoes\": []}"
+}

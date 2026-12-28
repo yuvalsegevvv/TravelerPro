@@ -1,0 +1,209 @@
+{
+  "rooms": [
+    {
+      "hotel_id": "H-ETH-1",
+      "room_type": "double",
+      "traveler_ids": [
+        "noa",
+        "dana"
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "room_type": "double",
+      "traveler_ids": [
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "hotel_id": "H-ETH-2",
+      "room_type": "single",
+      "traveler_ids": [
+        "itai"
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-09",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-05",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "טיול הג'יפים בהרי אילת לא שובץ",
+      "decision": "נבחרו פעילויות טבע אחרות במקומו",
+      "reason": "שעת ההתחלה של הטיול מוקדמת מחוץ לזמן הזמין לקבוצה"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "טיול הג'יפים בהרי אילת לא שובץ",
+      "decision": "נבחרו פעילויות אחרות במקומו",
+      "reason": "שעת ההתחלה של הטיול מוקדמת מחוץ לזמן הזמין לקבוצה"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "המצפה התת-ימי לא שובץ",
+      "decision": "לא שובצה למצפה",
+      "reason": "יש במקום מדרגות"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "הרצון לחיי לילה לא מומש",
+      "decision": "לא שובצו פעילויות לילה",
+      "reason": "פעילויות הלילה מתחילות אחרי הזמן הזמין לקבוצה"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "מסעדות הדגים והבשרים לא מתאימות לתזונה",
+      "decision": "נבחרה מסעדה צמחונית במקומן",
+      "reason": "יש הגבלת תזונה"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "טיול הג'יפים בהרי אילת לא שובץ",
+      "decision": "נבחרו פעילויות אחרות במקומו",
+      "reason": "שעת ההתחלה של הטיול מוקדמת מחוץ לזמן הזמין לקבוצה"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "טיול הג'יפים בהרי אילת לא שובץ",
+      "decision": "נבחרו פעילויות אחרות במקומו",
+      "reason": "שעת ההתחלה של הטיול מוקדמת מחוץ לזמן הזמין לקבוצה"
+    },
+    {
+      "traveler_id": "yael",
+      "issue": "טיול הג'יפים בהרי אילת לא שובץ",
+      "decision": "נבחרו פעילויות אחרות במקומו",
+      "reason": "שעת ההתחלה של הטיול מוקדמת מחוץ לזמן הזמין לקבוצה"
+    }
+  ],
+  "cannot_fill": []
+}

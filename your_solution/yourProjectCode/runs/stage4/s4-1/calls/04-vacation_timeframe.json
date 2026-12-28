@@ -1,0 +1,12 @@
+{
+ "agent": "vacation_timeframe",
+ "part": "",
+ "attempt": 1,
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "seconds": 7.1,
+ "cost_usd": 0.00082025,
+ "error": null,
+ "message": "## Request\n\n{\"trip\": {\"start_date\": \"2027-03-07\", \"end_date\": \"2027-03-11\"}, \"group_budget_ils\": 22000, \"personal_caps\": {\"ran\": 4500}, \"abroad_only\": true, \"client_destination\": \"LON\", \"travelers\": [{\"traveler_id\": \"noa\", \"passport_expires\": \"2030-08-01\"}, {\"traveler_id\": \"dana\", \"passport_expires\": \"2031-02-15\"}, {\"traveler_id\": \"itai\", \"passport_expires\": \"2029-11-30\"}, {\"traveler_id\": \"ran\", \"passport_expires\": \"2030-05-10\"}, {\"traveler_id\": \"yael\", \"passport_expires\": \"2027-05-20\"}]}\n\n## destination_facts\n\n[{\"code\": \"LON\", \"name\": \"לונדון\", \"abroad\": true, \"passport_must_be_valid_until\": \"2027-03-11\", \"documents\": [\"DOC-UK-ETA\"], \"pairs\": [{\"outbound\": \"T-LON-F1\", \"return\": \"T-LON-R1\", \"available_from\": \"11:45\", \"available_until\": \"06:45\", \"travel_per_person_ils\": 3325, \"min_total_ils\": 22305, \"min_per_person_ils\": 4365}, {\"outbound\": \"T-LON-F1\", \"return\": \"T-LON-R2\", \"available_from\": \"11:45\", \"available_until\": \"13:15\", \"travel_per_person_ils\": 3225, \"min_total_ils\": 21805, \"min_per_person_ils\": 4265}, {\"outbound\": \"T-LON-F2\", \"return\": \"T-LON-R1\", \"available_from\": \"18:15\", \"available_until\": \"06:45\", \"travel_per_person_ils\": 3225, \"min_total_ils\": 21805, \"min_per_person_ils\": 4265}, {\"outbound\": \"T-LON-F2\", \"return\": \"T-LON-R2\", \"available_from\": \"18:15\", \"available_until\": \"13:15\", \"travel_per_person_ils\": 3125, \"min_total_ils\": 21305, \"min_per_person_ils\": 4165}]}]",
+ "reply": "{\n  \"destinations\": [{\"code\": \"LON\", \"ok\": true, \"problems\": [], \"reason\": null}],\n  \"destination\": \"LON\",\n  \"outbound\": \"T-LON-F2\",\n  \"return\": \"T-LON-R2\",\n  \"why\": \"הזוג עם הכי הרבה ימים (F1 ו-R2) משאיר פחות מ-20% מהתקציב, ולכן נבחר הזוג הזול ביותר: F2 ו-R2 במחיר 21,305 ש\\\"ח (4,165 לאדם).\"\n}"
+}

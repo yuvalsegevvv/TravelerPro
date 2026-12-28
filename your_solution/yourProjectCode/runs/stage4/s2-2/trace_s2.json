@@ -1,0 +1,121 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "פותח את תרחיש 2: סוף שבוע עמוס: 5 מטיילים, תקציב 17500 ₪",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "vacation_timeframe",
+    "action": "veto",
+    "summary": "ATH נפסל: תוקף הדרכון של יעל פג ב-2027-05-20, לפני התאריך הנדרש 2027-06-15.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "vacation_timeframe",
+    "action": "veto",
+    "summary": "LON נפסל: המחיר המינימלי לקבוצה הוא 21305 ₪, מעל התקציב 17500 ₪; המחיר המינימלי לאדם הוא 4165 ₪, מעל התקרה האישית 3200 ₪ של רן.",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "vacation_timeframe",
+    "action": "propose",
+    "summary": "ETH, T-ETH-F1 ו-T-ETH-R2, פנויים מ-08:55 ביום הראשון עד 16:00 ביום האחרון. יעד אחד בלבד עבר את כל הבדיקות, ולכן נבחרה אילת. הזוג F1-R2 הוא בעל שהייה הארוכה ביותר (08:55 עד 16:00), עולה 6840 ₪ לקבוצה ו-1320 ₪ לאדם, ומשאיר יותר מ-20% מהתקציב והתקרה האישית לפעילויות.",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "place_limits",
+    "action": "propose",
+    "summary": "10 פעילויות אפשריות. חסום: A-ETH-02 ב-2027-03-11, A-ETH-02 ב-2027-03-13, A-ETH-03 ב-2027-03-13, A-ETH-04 ב-2027-03-13, A-ETH-04 ב-2027-03-15, A-ETH-05 ב-2027-03-13, A-ETH-06 ב-2027-03-13, A-ETH-07 ב-2027-03-15, A-ETH-08 ב-2027-03-13, A-ETH-09 ב-2027-03-13, A-ETH-10 ב-2027-03-15",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "people_limits",
+    "action": "propose",
+    "summary": "חסום: A-ETH-03 לדנה (יותר מדי מדרגות); A-ETH-05 לאיתי (אוכל לא צמחוני); A-ETH-07 לנועה (חיי לילה למי שביקש שקט); A-ETH-09 לאיתי (אוכל לא צמחוני); A-ETH-10 לנועה (חיי לילה למי שביקש שקט); H-ETH-3 לדנה (יותר מדי מדרגות)",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "planner",
+    "action": "propose",
+    "summary": "13 פעילויות, לינה ב-H-ETH-1, H-ETH-3, H-ETH-2, עלות 16475 ₪",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16475 ₪ מתוך 17500 ₪, וכל התקרות האישיות נשמרות",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "הסבר שלא תואם את התוכנית: הנימוק אומר שתקציבו של רן הוא 2640 ש\"ח, אבל בנתונים personal_budget_ils הוא 3200. גם הטענה שאין מקום לפעילויות אינה נכונה: עלותו בתוכנית היא 2450 ש\"ח, ותוספת של כ-400 ש\"ח (ספא 160, בר 90, ערב קוקטיילים 110, הפרש ארוחת הדגים 40) עדיין בתוך התקציב.",
+    "round": 1
+  },
+  {
+    "step": 10,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר ל-planner לתיקון: 1 נקודות",
+    "round": 2
+  },
+  {
+    "step": 11,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "13 פעילויות, לינה ב-H-ETH-1, H-ETH-3, H-ETH-2, עלות 16835 ₪",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16835 ₪ מתוך 17500 ₪, וכל התקרות האישיות נשמרות",
+    "round": 2
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "הסבר שלא תואם את התוכנית: הנתונים הכספיים שגויים: נכתב שהתקציב של רן הוא 2640 ש\"ח, אבל personal_budget_ils הוא 3200. נכתב שהוא מוציא 2250 ש\"ח, אבל לפי cost per traveler העלות שלו היא 2810.",
+    "round": 2
+  },
+  {
+    "step": 14,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר ל-planner לתיקון: 1 נקודות",
+    "round": 3
+  },
+  {
+    "step": 15,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "17 פעילויות, לינה ב-H-ETH-1, H-ETH-3, עלות 16945 ₪",
+    "round": 3
+  },
+  {
+    "step": 16,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16945 ₪ מתוך 17500 ₪, וכל התקרות האישיות נשמרות",
+    "round": 3
+  },
+  {
+    "step": 17,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "בדקתי את שני ההסברים מול ימי התוכנית, נתוני המקומות, מגבלות הנוסעים ו-wish_facts, ולא מצאתי סתירה. ה-audit ריק ולכן התוכנית מאושרת.",
+    "round": 3
+  }
+]

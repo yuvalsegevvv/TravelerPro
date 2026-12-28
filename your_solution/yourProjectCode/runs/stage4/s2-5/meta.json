@@ -1,0 +1,8 @@
+{
+  "seconds": 367,
+  "calls": 32,
+  "cost_usd": 0.3305,
+  "decisions": [
+    "destination=LON"
+  ]
+}

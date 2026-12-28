@@ -1,0 +1,31 @@
+{
+  "agent": "vacation_timeframe",
+  "destination": "ETH",
+  "blocked_destinations": {
+    "ATH": {
+      "problems": [
+        "passport"
+      ],
+      "reason": "הדרכון של yael תקף עד 2027-05-20, וחייב להיות תקף עד 2027-06-25."
+    }
+  },
+  "why": "אילת נבחרה כי נשאר בה הכי הרבה כסף מהתקציב (24,760 ש\"ח). הזוג F1–B2 הוא בעל חלון הזמנים הארוך ביותר, והוא משאיר יותר מ-20% מהתקציב הקבוצתי ומ-20% מהתקרה האישית של ran.",
+  "rejected": [],
+  "transport": {
+    "outbound": "T-ETH-F1",
+    "return": "T-ETH-B2"
+  },
+  "documents": [],
+  "timeframe": {
+    "start_date": "2027-03-21",
+    "end_date": "2027-03-25",
+    "available_from": "08:55",
+    "available_until": "08:00"
+  },
+  "money_left": {
+    "group": 28000,
+    "personal": {
+      "ran": 5600
+    }
+  }
+}
