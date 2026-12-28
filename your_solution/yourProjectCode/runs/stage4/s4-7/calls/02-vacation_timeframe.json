@@ -1,0 +1,12 @@
+{
+ "agent": "vacation_timeframe",
+ "part": "",
+ "attempt": 1,
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "seconds": 6.7,
+ "cost_usd": 0.00056159,
+ "error": null,
+ "message": "## Request\n\n{\"trip\": {\"start_date\": \"2027-03-07\", \"end_date\": \"2027-03-11\"}, \"group_budget_ils\": 17000, \"personal_caps\": {\"ran\": 4500}, \"abroad_only\": true, \"client_destination\": \"ATH\", \"travelers\": [{\"traveler_id\": \"noa\", \"passport_expires\": \"2030-08-01\"}, {\"traveler_id\": \"dana\", \"passport_expires\": \"2031-02-15\"}, {\"traveler_id\": \"itai\", \"passport_expires\": \"2029-11-30\"}, {\"traveler_id\": \"ran\", \"passport_expires\": \"2030-05-10\"}]}\n\n## destination_facts\n\n[{\"code\": \"ATH\", \"name\": \"אתונה\", \"abroad\": true, \"passport_must_be_valid_until\": \"2027-06-11\", \"documents\": [], \"pairs\": [{\"outbound\": \"T-ATH-F1\", \"return\": \"T-ATH-R1\", \"available_from\": \"10:15\", \"available_until\": \"06:30\", \"travel_per_person_ils\": 1425, \"min_total_ils\": 8100, \"min_per_person_ils\": 2025}, {\"outbound\": \"T-ATH-F1\", \"return\": \"T-ATH-R2\", \"available_from\": \"10:15\", \"available_until\": \"15:30\", \"travel_per_person_ils\": 1475, \"min_total_ils\": 8300, \"min_per_person_ils\": 2075}, {\"outbound\": \"T-ATH-F2\", \"return\": \"T-ATH-R1\", \"available_from\": \"17:45\", \"available_until\": \"06:30\", \"travel_per_person_ils\": 1475, \"min_total_ils\": 8300, \"min_per_person_ils\": 2075}, {\"outbound\": \"T-ATH-F2\", \"return\": \"T-ATH-R2\", \"available_from\": \"17:45\", \"available_until\": \"15:30\", \"travel_per_person_ils\": 1525, \"min_total_ils\": 8500, \"min_per_person_ils\": 2125}]}]",
+ "reply": "{\"destinations\": [{\"code\": \"ATH\", \"ok\": true, \"problems\": [], \"reason\": null}], \"destination\": \"ATH\", \"outbound\": \"T-ATH-F1\", \"return\": \"T-ATH-R2\", \"why\": \"היעד אתונה תואם את הבקשה ואת כל התנאים, ולכן הוא נבחר כיעד שביקשת. הזוג T-ATH-F1 ו-T-ATH-R2 הוא הזוג עם השהייה הארוכה ביותר (יציאה מ-10:15 וחזרה עד 15:30), והוא משאיר לפחות 20% מהתקציב הקבוצתי ומהתקציב האישי של ran לפעילויות.\"}"
+}

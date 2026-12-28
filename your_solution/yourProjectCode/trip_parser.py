@@ -15,6 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from terminal import say
 
 REPO = Path(__file__).resolve().parents[2]
 DATA_ROOT = REPO / "instructions_and_data"
@@ -322,18 +323,18 @@ def main(argv=None):
     try:
         plan, notes, errs = parse_reply(Path(a.reply).read_text(encoding="utf-8"), scenario)
     except ParseError as e:
-        print(f"✗ {e}")
+        say(f"✗ {e}")
         return 2
     text = json.dumps(plan, ensure_ascii=False, indent=2)
     if a.out:
         Path(a.out).write_text(text + "\n", encoding="utf-8")
-        print(f"נשמר: {a.out}")
+        say(f"נשמר: {a.out}")
     else:
-        print(text)
+        say(text)
     for n in notes:
-        print("  ~", n, file=sys.stderr)
+        say("  ~", n, file=sys.stderr)
     for e in errs:
-        print("  ✗", e, file=sys.stderr)
+        say("  ✗", e, file=sys.stderr)
     return 1 if errs else 0
 
 

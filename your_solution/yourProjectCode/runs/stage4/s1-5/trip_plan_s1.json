@@ -1,0 +1,297 @@
+{
+  "scenario_id": "s1",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-07",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-B2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "noa"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-07",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "traveler_ids": [
+            "noa"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "20:30",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "08:00",
+          "end": "13:00"
+        },
+        {
+          "activity_id": "A-ETH-09",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ],
+          "start": "19:00",
+          "end": "20:30"
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "itai"
+          ],
+          "start": "19:00",
+          "end": "20:30"
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "21:00",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "traveler_ids": [
+            "dana"
+          ],
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "itai"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ETH-05",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "traveler_ids": [
+            "itai"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "20:30",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "נועה לא משתתפת בבילויי הלילה של הקבוצה.",
+      "decision": "בערב הראשון נועה יוצאת לשייט שקיעה ולא מצטרפת לבילוי הלילה. ב-8.3 היא אוכלת ארוחת ערב עם חלק מהקבוצה במסעדת \"האש\" ולא ממשיכה לברים, וב-10.3 אין לה פעילות ערב.",
+      "reason": "נועה ביקשה שקט, ולכן מקומות בילוי לילה לא מתאימים לה."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה מפסידה את המצפה התת-ימי שהקבוצה מבקרת בו.",
+      "decision": "דנה מבקרת בספא ובריכת המים המינרליים באותו יום.",
+      "reason": "המקום דורש יותר מדרגות ממה שדנה יכולה ללכת."
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי מפסיד את מסעדות הדגים והבשרים שהקבוצה אוכלת בהן.",
+      "decision": "איתי אוכל במסעדה הצמחונית בכל הארוחות שלו.",
+      "reason": "המסעדות האלה אינן מתאימות לצמחונים."
+    }
+  ],
+  "budget": {
+    "total": 19305,
+    "by_category": {
+      "transport": 2000,
+      "lodging": 9600,
+      "activities": 7705,
+      "documents": 0,
+      "local_transport": 0
+    }
+  }
+}

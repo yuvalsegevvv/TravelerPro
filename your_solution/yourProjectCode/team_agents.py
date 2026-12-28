@@ -14,10 +14,17 @@ from pathlib import Path
 import place_limits as P
 import team_tools as T
 from stage1_single_agent import call_claude
+from terminal import progress
 
 SOLUTION = Path(__file__).resolve().parents[1]
 SPECIALIST = ("claude-haiku-5-5", "low")
 LEAD = ("claude-sonnet-5-6", "medium")
+PLANNER = SPECIALIST  # run_team.py --planner sonnet changes it
+SONNET_PLANNER = ("claude-sonnet-5-6", "low")
+DOING = {"vacation_timeframe": "checking flights, passports and prices", "place_limits": "checking opening days and hours",
+         "people_limits-fit": "checking stairs, food and quiet for each traveler", "people_limits-budget": "adding up the costs",
+         "planner": "choosing rooms and filling the days", "travel_agent-review": "checking the finished plan",
+         "travel_agent-escalate": "writing the question for Noa"}
 
 
 class Log:
@@ -54,7 +61,9 @@ def ask(log: Log, agent: str, message: str, convert, part: str = "", model=SPECI
         with tempfile.TemporaryDirectory() as tmp:
             system = Path(tmp) / "system.md"
             system.write_text(prompt(agent, part), encoding="utf-8")
-            out = call_claude(system, text, *model, 600)
+            again = " (again, the first answer could not be used)" if attempt > 1 else ""
+            with progress.step(f"{agent} is {DOING[agent + ('-' + part if part else '')]}{again}"):
+                out = call_claude(system, text, *model, 600)
         raw = out.get("result") or ""
         record = {"agent": agent, "part": part, "attempt": attempt, "model": model[0], "effort": model[1],
                   "seconds": round((out.get("duration_ms") or 0) / 1000, 1), "cost_usd": out.get("total_cost_usd"),
@@ -163,15 +172,20 @@ def people_budget(log: Log, scn: dict, plan: dict) -> dict:
 
 
 def planner(log: Log, scn: dict, msg: dict, previous: dict | None = None, feedback=()) -> dict:
-    parts = {"Approved": msg}
+    parts = {"Approved": T.planner_view(msg)}
     if previous:
-        parts.update(previous_plan=previous, feedback=list(feedback))
+        no_hours = [{**d, "items": [{k: i[k] for k in ("activity_id", "traveler_ids")} for i in d["items"]]} for d in previous["days"]]
+        parts.update(previous_plan={**previous, "days": no_hours}, feedback=list(feedback))
 
     def convert(r):
         r = {k: r[k] for k in ("rooms", "days", "tradeoffs", "cannot_fill")}
+        for t in r["tradeoffs"]:
+            t.update({k: t[k].replace("צעדים", "מדרגות") for k in ("issue", "decision", "reason")})
+        T.full_ids(msg, r)
+        T.set_times(msg, r["days"])
         T.planner_shape(scn, r)
         return r
-    return ask(log, "planner", dump(parts), convert)
+    return ask(log, "planner", dump(parts), convert, model=PLANNER)
 
 
 # ---------------------------------------------------------------- travel_agent (the lead)

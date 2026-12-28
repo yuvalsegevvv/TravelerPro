@@ -2,7 +2,8 @@
 
     python run_team.py                 # s1 to s4 in parallel, written to ../outputs/
     python run_team.py s2
-    python run_team.py s4 --ask        # stop, show Noa's question and the alternatives, and save the chosen plan
+    python run_team.py --planner sonnet    # faster, costs more
+    python run_team.py s4 --ask        # stop, ask Noa, go on from the chosen plan and show the final one
 
 Noa's decisions start a new run. It is saved under runs/stage4/ only, because the official files must answer the
 original scenario:
@@ -27,11 +28,16 @@ from pathlib import Path
 
 import team_agents as A
 import team_tools as T
+from render_plan import render
 from trip_parser import load_scenario
+from terminal import progress, say, where
 
 HERE = Path(__file__).resolve().parent
 OUT, RUNS = HERE.parent / "outputs", HERE / "runs" / "stage4"
 MAX_ROUNDS = 3
+CITY = {"ETH": "Eilat", "ATH": "Athens", "LON": "London"}
+CITY_HE = {"ETH": "אילת", "ATH": "אתונה", "LON": "לונדון"}
+GIVES_UP = {"budget": "bigger budget", "passport": "renewed passport", "abroad_only": "not abroad", "everyone_travels": "not everyone travels"}
 HE = {"unknown_id": "מזהה שלא קיים", "wrong_destination": "יעד אחר", "closed_day": "סגור באותו יום", "outside_hours": "מחוץ לשעות הפתיחה",
       "outside_timeframe": "מחוץ למסגרת הזמן", "too_short": "קצר מדי", "wrong_fixed_start": "שעת יציאה שגויה", "room_capacity": "יותר מדי אנשים בחדר",
       "steps": "יותר מדי מדרגות", "diet": "אוכל לא צמחוני", "quiet": "חיי לילה למי שביקש שקט", "overlap": "שתי פעילויות באותו זמן",
@@ -58,15 +64,18 @@ def label(scn: dict, f: dict) -> str:
 
 
 def make_plan(log: A.Log, scn: dict, tr: Trace) -> dict:
-    """The fixed workflow. Returns {"plan"} or {"stop": "A" | "B", ...}."""
-    frame = A.vacation_timeframe(log, scn)
+    """The fixed workflow. Returns {"plan", ...} or {"stop": "A" | "B", ...}."""
     names = {t["id"]: t["name"] for t in scn["travelers"]}
+    frame = A.vacation_timeframe(log, scn)
     named = lambda x: re.sub(r"\b(" + "|".join(names) + r")\b", lambda m: names[m[1]], x or "")
     for code, b in frame["blocked_destinations"].items():
         tr.add("vacation_timeframe", "veto", f"{code} נפסל: {named(b['reason'])}")
     if not frame["destination"]:
+        progress.line("no destination meets every rule: " + ", ".join(
+            f"{CITY[c]} ({', '.join(b['problems'])})" for c, b in frame["blocked_destinations"].items()))
         return {"stop": "A", "blocked_destinations": frame["blocked_destinations"]}
     tf = frame["timeframe"]
+    progress.line(f"destination: {CITY[frame['destination']]}")
     tr.add("vacation_timeframe", "propose", f"{frame['destination']}, {frame['transport']['outbound']} ו-{frame['transport']['return']}, "
            f"פנויים מ-{tf['available_from']} ביום הראשון עד {tf['available_until']} ביום האחרון. {named(frame['why'])}")
 
@@ -79,23 +88,30 @@ def make_plan(log: A.Log, scn: dict, tr: Trace) -> dict:
     tr.add("people_limits", "propose", "חסום: " + ("; ".join(f"{b['item_id']} ל{names[b['traveler_id']]} ({HE[b['problem']]})"
                                                           for b in fit["blocks"]) or "כלום"))
     msg = T.planner_message(scn, frame, place, fit["blocks"])
+    return plan_and_check(log, scn, tr, {"frame": frame, "msg": msg, "blocks": fit["blocks"]})
 
-    previous, feedback, open_failures = None, [], []
+
+def plan_and_check(log: A.Log, scn: dict, tr: Trace, base: dict, previous: dict | None = None, feedback=()) -> dict:
+    """Up to 3 rounds of planner, budget check and final check. `base` holds what the first three checks allowed."""
+    frame, msg, names = base["frame"], base["msg"], {t["id"]: t["name"] for t in scn["travelers"]}
+    open_failures = []
     for rnd in range(1, MAX_ROUNDS + 1):
         draft = A.planner(log, scn, msg, previous, feedback)
         plan = T.build_plan(scn, frame, draft)
         count = sum(len(d["items"]) for d in plan["days"])
         tr.add("planner", "revise" if previous else "propose",
                f"{count} פעילויות, לינה ב-{', '.join(lo['hotel_id'] for lo in plan['lodging'])}, עלות {plan['budget']['total']} ₪", rnd)
+        progress.line(f"round {rnd}: the planner proposes {count} activities, {plan['budget']['total']:,} ILS")
         stuck = [c for c in draft["cannot_fill"] if (c["date"], c["traveler_id"]) in T.nothing_allowed(msg)]
         if stuck:
             tr.add("planner", "veto", "אין פעילות מותרת: " + "; ".join(f"{names[c['traveler_id']]} ב-{c['date']}" for c in stuck), rnd)
-            return {"stop": "B", "cannot_fill": stuck, "blocks": fit["blocks"]}
+            return {"stop": "B", "cannot_fill": stuck, "blocks": base["blocks"]}
 
         previous, feedback = draft, []
         money = A.people_budget(log, scn, plan)
         if money["vetoes"]:
             open_failures = [label(scn, v) for v in money["vetoes"]]
+            progress.line("veto: over the budget, back to the planner")
             tr.add("people_limits", "veto", "; ".join(open_failures), rnd)
             feedback = money["vetoes"]
         else:
@@ -103,26 +119,30 @@ def make_plan(log: A.Log, scn: dict, tr: Trace) -> dict:
             audit = T.final_audit(scn, frame, plan, msg)
             look = A.review(log, scn, plan, audit)
             if look["approve"]:
+                progress.line("plan approved")
                 tr.add("travel_agent", "approve", look["summary"], rnd)
-                return {"plan": plan, "frame": frame, "notes": look["notes"]}
+                return {"plan": plan, "draft": draft, "base": base}
             open_failures = [label(scn, f) for f in audit] + [f"הסבר שלא תואם את התוכנית: {b['why']}" for b in look["bad_tradeoffs"]]
-            if rnd == MAX_ROUNDS and all(f.get("soft") for f in audit):  # only wording or repeats are left: the plan itself is valid
+            # only wording is wrong, or round 3 with repeats left: the plan itself is valid, so use the lead's corrected text
+            if not audit or (rnd == MAX_ROUNDS and all(f.get("soft") for f in audit)):
                 fixed = {b["index"]: b["correction"] for b in look["bad_tradeoffs"]}
                 plan["tradeoffs"] = [t for t in (fixed.get(i, t) for i, t in enumerate(plan["tradeoffs"])) if t]
                 left = [f for f in T.final_audit(scn, frame, plan, msg) if not f.get("soft")]
                 if not left:
+                    progress.line("plan approved, the lead corrected the explanations")
                     if look["bad_tradeoffs"]:
                         tr.add("travel_agent", "revise", "תיקון נוסח ב-tradeoffs בלבד: " + "; ".join(b["why"] for b in look["bad_tradeoffs"]), rnd)
                     tr.add("travel_agent", "approve", "לוח הזמנים והעלות אושרו, וההסברים תואמים את התוכנית"
                            + (". נשארו חזרות על פעילויות, שאינן כשל" if audit else ""), rnd)
-                    return {"plan": plan, "frame": frame, "notes": look["notes"]}
+                    return {"plan": plan, "draft": {**draft, "tradeoffs": plan["tradeoffs"]}, "base": base}
+            progress.line(f"veto: {', '.join(sorted({f['problem'].replace('_', ' ') for f in audit}) or ['explanations'])}, back to the planner")
             feedback = owners_veto(log, scn, frame, plan, audit, tr, rnd)
             feedback += [{"problem": "tradeoff contradicts the plan", **b} for b in look["bad_tradeoffs"]]
             for b in look["bad_tradeoffs"]:
                 tr.add("travel_agent", "veto", f"הסבר שלא תואם את התוכנית: {b['why']}", rnd)
         if rnd < MAX_ROUNDS:
             tr.add("travel_agent", "revise", f"מחזיר ל-planner לתיקון: {len(feedback)} נקודות", rnd + 1)
-    return {"stop": "B", "open_failures": open_failures, "blocks": fit["blocks"]}
+    return {"stop": "B", "open_failures": open_failures, "blocks": base["blocks"]}
 
 
 def owners_veto(log: A.Log, scn: dict, frame: dict, plan: dict, audit: list[dict], tr: Trace, rnd: int) -> list[dict]:
@@ -161,8 +181,11 @@ def run(scn: dict, log: A.Log) -> tuple[dict, Trace, list[dict]]:
     options = T.relax_options(scn)
     tr.add("travel_agent", "revise", f"אי אפשר לעמוד בכל האילוצים. מכין {len(options)} חלופות מלאות לנועה")
 
+    progress.line(f"planning {len(options)} complete alternatives for Noa, at the same time")
+
     def develop(o):
         sub = Trace()
+        where.set(f"{sid}, {CITY[o['destination']]} ({', '.join(GIVES_UP[r] for r in o['relaxes'] if r in GIVES_UP) or 'other destination'})")
         try:
             return {**o, **make_plan(log, o["scenario"], sub)}, sub
         except RuntimeError as ex:
@@ -191,6 +214,7 @@ def write(path: Path, data) -> None:
 
 def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
     scn = apply_decisions(load_scenario(sid), a)
+    where.set(sid)
     n = 1
     while True:  # mkdir is the lock, so scenarios can run in parallel
         folder = RUNS / f"{sid}-{n}"
@@ -207,7 +231,7 @@ def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
         return f"{sid}: failed, {type(ex).__name__}: {ex} ({folder})", None
     write(folder / f"trip_plan_{sid}.json", plan)
     write(folder / f"trace_{sid}.json", trace.numbered())
-    write(folder / "meta.json", {"seconds": round(time.time() - t0), "calls": log.n, "cost_usd": round(log.cost, 4), "decisions": change})
+    write(folder / "meta.json", {"seconds": round(time.time() - t0), "calls": log.n, "cost_usd": round(log.cost, 4), "planner": A.PLANNER[0], "decisions": change})
     if not change:
         write(OUT / f"trip_plan_{sid}.json", plan)
         write(OUT / f"trace_{sid}.json", trace.numbered())
@@ -237,23 +261,64 @@ def apply_decisions(scn: dict, a) -> dict:
     return s
 
 
+def continue_from(sid: str, option: dict, folder: Path) -> dict:
+    """Noa chose an alternative: the team goes on from exactly that plan, fills its thin days and checks everything again."""
+    scn, chosen, tr = option["scenario"], option["plan"], Trace()
+    log = A.Log(folder / "calls_after_choice")
+    tr.add("travel_agent", "propose", f"נועה בחרה: {CITY_HE[option['destination']]}, {'; '.join(option['change'])}. ממשיכים מהתוכנית הזאת, {chosen['budget']['total']} ₪")
+    where.set(f"{sid}, {CITY[option['destination']]}")
+    note = {"problem": "noa_chose_this_plan", "what_to_do": "Noa chose previous_plan. Keep its rooms and everything that works. Use the money "
+            "that is left to fill thin_spots, free activities first. Change nothing else, and return it unchanged if nothing can be improved.",
+            "money_left_ils": scn["group_budget_ils"] - chosen["budget"]["total"], "thin_spots": T.thin_spots(chosen, option["base"]["msg"])}
+    final = None
+    with progress.running():
+        progress.line("Noa has decided. The team goes on with this plan")
+        try:
+            final = plan_and_check(log, scn, tr, option["base"], option["draft"], [note]).get("plan")
+        except RuntimeError as ex:
+            tr.add("travel_agent", "veto", f"השיפור לא הושלם: {ex}")
+        if not final:  # the chosen plan already passed every check
+            progress.line("the changes did not pass the checks, so the plan Noa chose stays as it was")
+            tr.add("travel_agent", "approve", "השינויים לא עברו את הבדיקות. נשארת התוכנית שנועה בחרה, שכבר אושרה", max(e["round"] for e in tr))
+            final = chosen
+    out = {"scenario_id": sid, "status": "feasible", "relaxes": option["relaxes"], "change": option["change"], **final}
+    write(folder / f"final_plan_{sid}.json", out)
+    write(folder / f"final_trace_{sid}.json", tr.numbered())
+    page = folder / f"final_plan_{sid}.html"
+    page.write_text(render({k: v for k, v in out.items() if k not in ("relaxes", "change")}, scn, tr.numbered(), [], []), encoding="utf-8")
+    say("\n" + T.plan_text(scn, final) + "\n")
+    say(f"saved: {folder / f'final_plan_{sid}.json'}")
+    say(f"open in a browser: {page}")
+    return out
+
+
+def read_choice(count: int) -> int:
+    """Ask until the answer is a number from 0 to count, so that a stray Enter does not throw the run away."""
+    while True:
+        say("\nההחלטה של נועה (מספר חלופה, 0 לביטול):")
+        try:
+            answer = input("> ").strip()
+        except EOFError:
+            return 0
+        if answer.isdecimal() and int(answer) <= count:
+            return int(answer)
+        say(f"צריך להקליד מספר מ-0 עד {count}.")
+
+
 def ask_noa(sid: str, res: dict) -> None:
     plan = res["plan"]
     if plan["status"] == "feasible":
         return
-    print("\n" + plan["question_for_human"] + "\n")
+    say("\n" + plan["question_for_human"] + "\n")
     for n, o in enumerate(res["chosen"], 1):
-        print(f"  {n}. {o['destination']}: {'; '.join(o['change'])}. סה\"כ {o['plan']['budget']['total']} ₪")
-    try:
-        pick = int(input("\nההחלטה של נועה (מספר חלופה, 0 לביטול): ") or 0)
-    except (EOFError, ValueError):
-        pick = 0
-    if 1 <= pick <= len(res["chosen"]):
-        path = res["folder"] / "noa_choice.json"
-        write(path, {"relaxes": res["chosen"][pick - 1]["relaxes"], "change": res["chosen"][pick - 1]["change"], **plan["alternatives"][pick - 1]})
-        print(f"נשמר: {path}")
+        say(f"  {n}. {CITY_HE[o['destination']]}: {'; '.join(o['change'])}. סה\"כ {o['plan']['budget']['total']} ₪")
+    pick = read_choice(len(res["chosen"]))
+    if pick:
+        option = res["chosen"][pick - 1]
+        write(res["folder"] / "noa_choice.json", {"relaxes": option["relaxes"], "change": option["change"], **plan["alternatives"][pick - 1]})
+        continue_from(sid, option, res["folder"])
     else:
-        print("לא נבחרה חלופה. התוכנית נשארת infeasible.")
+        say("לא נבחרה חלופה. התוכנית נשארת infeasible.")
 
 
 def main(argv=None) -> int:
@@ -262,20 +327,22 @@ def main(argv=None) -> int:
             s.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("scenarios", nargs="*", default=["s1", "s2", "s3", "s4"])
-    ap.add_argument("--ask", action="store_true", help="human in the loop: ask Noa in the terminal when the team stops")
+    ap.add_argument("--ask", action="store_true", help="human in the loop: ask Noa in the terminal when the team stops, then go on from the choice")
     ap.add_argument("--budget", type=int, help="new group budget, the cap Noa sets")
     ap.add_argument("--destination", choices=["ETH", "ATH", "LON"], help="the client insists on this destination")
     ap.add_argument("--domestic-ok", action="store_true", help='give up "abroad only"')
     ap.add_argument("--without", action="append", default=[], metavar="TRAVELER")
     ap.add_argument("--passport-renewed", action="append", default=[], metavar="TRAVELER")
     ap.add_argument("--allow", action="append", default=[], metavar="TRAVELER:ITEM", help="relax steps, diet or quiet for one place")
+    ap.add_argument("--planner", choices=["haiku", "sonnet"], default="haiku", help="model for the planner; sonnet is faster but costs more")
     a = ap.parse_args(argv)
-    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask")]
+    A.PLANNER = A.SONNET_PLANNER if a.planner == "sonnet" else A.SPECIALIST
+    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner")]
     OUT.mkdir(exist_ok=True)
-    with ThreadPoolExecutor(4) as pool:
+    with progress.running(), ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda sid: one(sid, a, change), a.scenarios))
     for line, _ in results:
-        print(line)
+        say(line)
     if a.ask:
         for sid, (_, res) in zip(a.scenarios, results):
             if res:

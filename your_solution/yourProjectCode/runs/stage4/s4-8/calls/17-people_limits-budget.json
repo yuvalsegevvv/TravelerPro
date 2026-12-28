@@ -1,0 +1,12 @@
+{
+ "agent": "people_limits",
+ "part": "budget",
+ "attempt": 1,
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "seconds": 3.3,
+ "cost_usd": 0.000368,
+ "error": null,
+ "message": "## Sums\n\n{\"total_ils\": 27265, \"group_budget_ils\": 22000, \"travelers\": [{\"traveler_id\": \"noa\", \"cost_ils\": 6070, \"cap_ils\": null}, {\"traveler_id\": \"dana\", \"cost_ils\": 5555, \"cap_ils\": null}, {\"traveler_id\": \"itai\", \"cost_ils\": 5355, \"cap_ils\": null}, {\"traveler_id\": \"ran\", \"cost_ils\": 4445, \"cap_ils\": 4500}, {\"traveler_id\": \"yael\", \"cost_ils\": 5840, \"cap_ils\": null}]}",
+ "reply": "{\"ok\": false, \"vetoes\": [{\"problem\": \"group_budget\", \"who\": \"group\", \"over_by_ils\": 5265, \"reason\": \"הסך הכולל של הקבוצה הוא 27265 ₪ והתקציב המשותף הוא 22000 ₪.\"}]}"
+}

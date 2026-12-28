@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "נועה בחרה: אילת, נוסעים ליעד בארץ. ממשיכים מהתוכנית הזאת, 15785 ₪",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "13 פעילויות, לינה ב-H-ETH-1, H-ETH-3, עלות 16065 ₪",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16065 ₪ מתוך 17000 ₪, וכל התקרות האישיות נשמרות",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "בדקתי את שלוש הפשרות מול ימי התוכנית, נתוני המקומות ו-wish_facts, ולא מצאתי סתירה. ה-audit ריק, ולכן התוכנית מאושרת.",
+    "round": 1
+  }
+]

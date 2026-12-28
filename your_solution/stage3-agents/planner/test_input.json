@@ -13,7 +13,6 @@
     "2027-03-14",
     "2027-03-15"
   ],
-  "nights": 4,
   "timeframe": {
     "start_date": "2027-03-11",
     "end_date": "2027-03-15",
@@ -64,9 +63,9 @@
       "name": "מלון \"ים סוף\" - ריזורט שקט על החוף",
       "quiet": true,
       "stars": 4,
-      "price_per_night_ils": {
-        "single": 600,
-        "double": 900
+      "room_cost_all_nights_ils": {
+        "single": 2400,
+        "double": 3600
       },
       "who_can": [
         "noa",
@@ -82,9 +81,9 @@
       "name": "מלון \"הטיילת\" - במרכז הבילוי",
       "quiet": false,
       "stars": 3,
-      "price_per_night_ils": {
-        "single": 500,
-        "double": 700
+      "room_cost_all_nights_ils": {
+        "single": 2000,
+        "double": 2800
       },
       "who_can": [
         "noa",
@@ -100,9 +99,9 @@
       "name": "אכסניית \"הר\"",
       "quiet": false,
       "stars": 2,
-      "price_per_night_ils": {
-        "single": 250,
-        "double": 380
+      "room_cost_all_nights_ils": {
+        "single": 1000,
+        "double": 1520
       },
       "who_can": [
         "noa",
@@ -455,6 +454,74 @@
       ],
       "cannot": {
         "noa": "quiet"
+      }
+    }
+  ],
+  "room_options": [
+    {
+      "rooms": [
+        {
+          "hotel_id": "H-ETH-1",
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "room_type": "single",
+          "traveler_ids": [
+            "itai"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-2",
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "rooms_cost_ils": 7400,
+      "left_for_activities_ils": 7300,
+      "max_per_person_whole_trip_ils": 1387,
+      "max_for_capped_travelers_ils": {
+        "ran": 1240
+      }
+    },
+    {
+      "rooms": [
+        {
+          "hotel_id": "H-ETH-3",
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "itai"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-2",
+          "room_type": "single",
+          "traveler_ids": [
+            "dana"
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "rooms_cost_ils": 5040,
+      "left_for_activities_ils": 9660,
+      "max_per_person_whole_trip_ils": 1835,
+      "max_for_capped_travelers_ils": {
+        "ran": 1835
       }
     }
   ]

@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from trip_parser import DATA_ROOT, ParseError, load_scenario, parse_reply
+from terminal import say
 
 _spec = importlib.util.spec_from_file_location("trip_validate", DATA_ROOT / "selfValidationTool" / "validate.py")
 V = importlib.util.module_from_spec(_spec)
@@ -530,14 +531,14 @@ def main(argv=None):
     try:
         plan, notes, schema = parse_reply(src.read_text(encoding="utf-8"), scn)
     except ParseError as ex:
-        print(f"✗ {ex}")
+        say(f"✗ {ex}")
         return 2
     trace = json.loads(Path(a.trace).read_text(encoding="utf-8")) if a.trace else None
     if a.save_plan:
         Path(a.save_plan).write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     out = Path(a.out) if a.out else src.with_suffix(".html")
     out.write_text(render(plan, scn, trace, notes, schema), encoding="utf-8")
-    print(f"נשמר: {out}")
+    say(f"נשמר: {out}")
     return 0
 
 

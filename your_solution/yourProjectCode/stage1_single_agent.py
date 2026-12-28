@@ -29,6 +29,7 @@ from pathlib import Path
 
 import render_plan
 from trip_parser import DATA_ROOT, ParseError, load_scenario, parse_reply
+from terminal import say
 
 HERE = Path(__file__).resolve().parent
 PROMPTS = {  # name -> (system prompt file, paste the output-format files and the example plan?)
@@ -130,13 +131,13 @@ def main(argv=None):
         existing = [int(p.name.split("-")[1]) for p in RUNS.glob(f"{sid}-*") if p.name.split("-")[1].isdigit()]
         start = max(existing, default=0) + 1
         for n in range(start, start + a.runs):
-            print(f"running {sid} #{n} ({a.prompt} prompt, {a.model}, effort {a.effort}) ...", flush=True)
+            say(f"running {sid} #{n} ({a.prompt} prompt, {a.model}, effort {a.effort}) ...")
             try:
                 s = run_one(sid, n, a.prompt, a.model, a.effort, a.timeout)
             except Exception as ex:
-                print(f"  ✗ run failed: {ex}")
+                say(f"  ✗ run failed: {ex}")
                 continue
-            print(f"  {json.dumps(s, ensure_ascii=False)}  -> {RUNS / s['run']}")
+            say(f"  {json.dumps(s, ensure_ascii=False)}  -> {RUNS / s['run']}")
 
 
 if __name__ == "__main__":

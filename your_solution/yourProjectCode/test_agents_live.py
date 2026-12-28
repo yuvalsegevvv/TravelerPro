@@ -18,6 +18,7 @@ import place_limits as P
 import team_agents as A
 import team_tools as T
 from trip_parser import load_scenario
+from terminal import say
 
 RUNS = Path(__file__).resolve().parent / "runs" / "stage3"
 
@@ -124,7 +125,7 @@ def main(argv=None) -> int:
     inp, out, bad = tests[a.agent](log, load_scenario(a.scenario))
     lines = [f"✗ {b}" for b in bad] + [f"~ unproven, dropped: {json.dumps(r, ensure_ascii=False)}" for r in rejected(out)]
     (folder / "checks.txt").write_text("\n".join(lines or ["all correct"]) + "\n", encoding="utf-8")
-    print(f"{a.agent} {folder.name}: {len(bad)} mistakes, {log.n} calls, ${log.cost:.3f}\n" + "\n".join("  " + x for x in lines))
+    say(f"{a.agent} {folder.name}: {len(bad)} mistakes, {log.n} calls, ${log.cost:.3f}\n" + "\n".join("  " + x for x in lines))
     if a.save:
         for name, data in (("test_input", inp), ("test_output", out)):
             (A.SOLUTION / "stage3-agents" / a.agent / f"{name}.json").write_text(

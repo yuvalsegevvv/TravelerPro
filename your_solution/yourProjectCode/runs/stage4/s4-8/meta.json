@@ -1,0 +1,7 @@
+{
+  "seconds": 270,
+  "calls": 40,
+  "cost_usd": 0.2999,
+  "planner": "claude-haiku-5-5",
+  "decisions": []
+}

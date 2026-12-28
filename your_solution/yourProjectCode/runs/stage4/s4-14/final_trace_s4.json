@@ -1,0 +1,86 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "נועה בחרה: אילת, נוסעים ליעד בארץ. ממשיכים מהתוכנית הזאת, 16125 ₪",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "13 פעילויות, לינה ב-H-ETH-1, H-ETH-2, עלות 16385 ₪",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16385 ₪ מתוך 17000 ₪, וכל התקרות האישיות נשמרות",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "חזרה על פעילות בלי צורך: A-ETH-04 (שייט שקיעה בים סוף), 2027-03-09, נועה",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "הסבר שלא תואם את התוכנית: הנימוק התקציבי אינו נכון: total=16385 מול group_budget_ils=17000, כלומר נותרו 615 ₪, ומחיר השייט (price_pp) הוא 120 ₪. לאיתי אין תקציב אישי (personal_budget_ils: null).",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "הסבר שלא תואם את התוכנית: הנימוק התקציבי אינו נכון: נותרו 615 ₪ בתקציב הקבוצה ומחיר השייט 120 ₪. העלות של רן היא 3260 ₪ מול תקציב אישי של 4500 ₪.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "veto",
+    "summary": "הסבר שלא תואם את התוכנית: הנימוק התקציבי אינו נכון: total=16385 מול group_budget_ils=17000, כלומר נותרו 615 ₪, ומחיר השייט 120 ₪. ליעל אין תקציב אישי (personal_budget_ils: null).",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "מחזיר ל-planner לתיקון: 4 נקודות",
+    "round": 2
+  },
+  {
+    "step": 9,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "12 פעילויות, לינה ב-H-ETH-1, H-ETH-2, עלות 16445 ₪",
+    "round": 2
+  },
+  {
+    "step": 10,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16445 ₪ מתוך 17000 ₪, וכל התקרות האישיות נשמרות",
+    "round": 2
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "תיקון נוסח ב-tradeoffs בלבד: ההחלטה אומרת שבערבי הבילוי נועה לא משובצת לפעילות ערב, אבל ב-2027-03-08, ערב שבו הקבוצה ב-A-ETH-10, היא משובצת ל-A-ETH-06 (traveler_ids: [\"noa\"], start: \"19:00\", end: \"20:30\").",
+    "round": 2
+  },
+  {
+    "step": 12,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "לוח הזמנים והעלות אושרו, וההסברים תואמים את התוכנית",
+    "round": 2
+  }
+]

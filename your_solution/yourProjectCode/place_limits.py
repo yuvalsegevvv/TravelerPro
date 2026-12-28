@@ -22,6 +22,7 @@ from pathlib import Path
 
 from stage1_single_agent import call_claude
 from trip_parser import DATA_ROOT
+from terminal import say
 
 HERE = Path(__file__).resolve().parent
 AGENT = HERE.parent / "stage3-agents" / "place_limits"
@@ -351,7 +352,7 @@ def main(argv=None) -> int:
     if ans and ans["rejected"]:
         text += "".join(f"\n~ unproven, dropped: {json.dumps(r, ensure_ascii=False)}" for r in ans["rejected"])
         (folder / "checks.txt").write_text(text + "\n", encoding="utf-8")
-    print(f"{folder.name}: {text}\n  {(meta['duration_ms'] or 0) / 1000:.0f}s, ${meta['total_cost_usd'] or 0:.3f}")
+    say(f"{folder.name}: {text}\n  {(meta['duration_ms'] or 0) / 1000:.0f}s, ${meta['total_cost_usd'] or 0:.3f}")
     if ans is not None:
         out_text = json.dumps(ans, ensure_ascii=False, indent=2) + "\n"
         (folder / "output.json").write_text(out_text, encoding="utf-8")

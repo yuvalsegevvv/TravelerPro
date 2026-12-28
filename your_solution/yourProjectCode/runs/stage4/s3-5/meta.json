@@ -1,0 +1,7 @@
+{
+  "seconds": 65,
+  "calls": 6,
+  "cost_usd": 0.0617,
+  "planner": "claude-sonnet-5-6",
+  "decisions": []
+}

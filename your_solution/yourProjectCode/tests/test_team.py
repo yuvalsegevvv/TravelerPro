@@ -1,5 +1,6 @@
 """Offline tests: the tools, the proof rule and the workflow, with scripted agents instead of model calls."""
 import copy
+import io
 import json
 import sys
 import tempfile
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import render_plan
 import run_team as R
 import team_agents as A
+import terminal
 import team_tools as T
 import test_agents_live as L
 from trip_parser import DATA_ROOT, load_scenario
@@ -160,10 +162,126 @@ class Team(unittest.TestCase):
         res, _ = self.play(S2, [d] * 3, [wrong] * 3)
         self.assertEqual(res["plan"]["tradeoffs"], [])
 
+    def test_wrong_wording_is_corrected_without_another_round(self):
+        d = good_draft(S2)
+        d["tradeoffs"] = [{"traveler_id": "ran", "issue": "a", "decision": "b", "reason": "false"}]
+        res, tr = self.play(S2, [d], [[{"index": 0, "why": "x", "correction": None}]])
+        self.assertEqual((res["plan"]["tradeoffs"], tr[-1]["round"]), ([], 1))
+
     def test_no_destination_stops_before_planning(self):
         with mock.patch.object(A, "vacation_timeframe", lambda log, s: {"destination": None, "blocked_destinations": {
                 "LON": {"problems": ["budget"], "reason": "יקר"}}}):
             self.assertEqual(R.make_plan(tmp_log(), S4, R.Trace())["stop"], "A")
+
+
+class NoaDecides(unittest.TestCase):
+    def option(self):
+        frame = L.true_frame(S2, "ETH")
+        base = {"frame": frame, "msg": T.planner_message(S2, frame, L.true_place(S2, frame), []), "blocks": []}
+        draft = good_draft(S2)
+        return {"scenario": S2, "destination": "ETH", "relaxes": ["budget"], "change": ["x"], "base": base, "draft": draft,
+                "plan": T.build_plan(S2, frame, draft)}
+
+    def go(self, answer):
+        """Continue after the choice with a scripted planner. Returns the final plan, the folder and the printed text."""
+        seen, folder, out = [], Path(tempfile.mkdtemp()), io.StringIO()
+
+        def planner(log, s, msg, previous=None, feedback=()):
+            seen.append((previous, feedback))
+            return answer()
+        with mock.patch.multiple(A, planner=planner, people_budget=lambda log, s, p: {"total_ils": 1, "vetoes": []},
+                                 people_fit=lambda *a, **k: {"vetoes": []}, place_limits=lambda *a: {"vetoes": []},
+                                 review=lambda log, s, p, audit: {"approve": not audit, "bad_tradeoffs": [], "summary": "ok", "notes": []}), \
+                mock.patch("sys.stdout", out):
+            return R.continue_from("s2", self.option(), folder), folder, out.getvalue(), seen
+
+    def test_the_team_goes_on_from_the_chosen_plan(self):
+        better = good_draft(S2)
+        better["days"][4]["items"].append({"activity_id": "A-ETH-06", "start": "12:30", "end": "14:00", "traveler_ids": ["ran", "yael"]})
+        final, folder, text, seen = self.go(lambda: better)
+        self.assertEqual(seen[0][0]["rooms"], good_draft(S2)["rooms"])            # the planner starts from what Noa chose
+        self.assertEqual(sum(len(d["items"]) for d in final["days"]), 7)
+        self.assertIn("התוכנית הסופית: אילת", text)
+        self.assertTrue((folder / "final_plan_s2.html").exists() and (folder / "final_plan_s2.json").exists())
+
+    def test_if_the_changes_fail_the_chosen_plan_stays(self):
+        bad = good_draft(S2)
+        bad["days"][4]["items"][0].update(activity_id="A-ETH-03")
+        final, _, _, seen = self.go(lambda: copy.deepcopy(bad))
+        self.assertEqual((final["days"], len(seen)), (self.option()["plan"]["days"], 3))
+
+    def test_a_stray_enter_does_not_cancel(self):
+        with mock.patch("builtins.input", side_effect=["", "9", "x", "2"]), mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(R.read_choice(4), 2)
+
+
+class Hours(unittest.TestCase):
+    def test_hours_are_legal_and_groups_can_split(self):
+        frame = L.true_frame(S2, "ETH")
+        msg, d = T.planner_message(S2, frame, L.true_place(S2, frame), []), T.dates_of(S2)
+        job = lambda a, *who: {"activity_id": a, "traveler_ids": list(who)}
+        draft = {**good_draft(S2), "days": [
+            {"date": d[3], "items": [job("A-ETH-10", "itai"), job("A-ETH-03", "noa", "ran"), job("A-ETH-08", "dana"),
+                                     job("A-ETH-06", "noa", "ran", "dana", "itai"), job("A-ETH-04", *T.ids(S2))]}]}
+        T.set_times(msg, draft["days"])
+        problems = {f["problem"] for f in T.final_audit(S2, frame, T.build_plan(S2, frame, draft), msg)}
+        self.assertFalse(problems & {"overlap", "outside_hours", "too_short", "outside_timeframe"}, problems)
+
+    def test_short_ids_are_completed_only_when_one_item_fits(self):
+        frame = L.true_frame(S2, "ETH")
+        msg = T.planner_message(S2, frame, L.true_place(S2, frame), [])
+        draft = {"rooms": [{"hotel_id": "H-1"}], "days": [{"items": [{"activity_id": x} for x in ("A-01", "A-99", "A-ATH-01")]}]}
+        T.full_ids(msg, draft)
+        self.assertEqual([i["activity_id"] for i in draft["days"][0]["items"]], ["A-ETH-01", "A-99", "A-ATH-01"])
+        self.assertEqual(draft["rooms"][0]["hotel_id"], "H-ETH-1")
+
+    def test_too_much_for_one_day_is_explained(self):
+        frame = L.true_frame(S2, "ETH")
+        msg, d = T.planner_message(S2, frame, L.true_place(S2, frame), []), T.dates_of(S2)
+        both = [{"activity_id": a, "traveler_ids": ["noa"]} for a in ("A-ETH-02", "A-ETH-01", "A-ETH-03", "A-ETH-08")]
+        with self.assertRaisesRegex(ValueError, "noa"):
+            T.set_times(msg, [{"date": d[1], "items": both}])
+
+    def test_there_is_always_a_room_option(self):
+        for scn in (S2, S4):
+            for o in T.relax_options(scn) + T.relax_options({**scn, "client_destination": "LON"}):
+                s, frame = o["scenario"], L.true_frame(o["scenario"], o["destination"])
+                if o["destination"] == "LON":                                          # the cheap evening flight, as the team picks
+                    f = next(f for f in T.destination_facts(s) if f["code"] == "LON")
+                    pp = min(p["travel_per_person_ils"] for p in f["pairs"])
+                    frame["money_left"] = {"group": s["group_budget_ils"] - pp * len(s["travelers"]),
+                                           "personal": {t: c - pp for t, c in T.caps(s).items()}}
+                hotels = [h["id"] for h in T.load("hotels") if h["city"] == o["destination"]]
+                msg = T.planner_message(s, frame, L.true_place(s, frame), L.true_blocks(s, hotels))
+                self.assertTrue(msg["room_options"], (scn["scenario_id"], o["destination"], o["relaxes"]))
+
+    def test_room_options_respect_caps_and_who_can(self):
+        frame = L.true_frame(S2, "ETH")
+        items = [h["id"] for h in T.load("hotels") if h["city"] == "ETH"]
+        msg = T.planner_message(S2, frame, L.true_place(S2, frame), L.true_blocks(S2, items))
+        self.assertTrue(msg["room_options"])
+        for o in msg["room_options"]:
+            self.assertEqual(sorted(t for r in o["rooms"] for t in r["traveler_ids"]), sorted(T.ids(S2)))
+            self.assertNotIn("dana", [t for r in o["rooms"] if r["hotel_id"] == "H-ETH-3" for t in r["traveler_ids"]])
+            plan = T.build_plan(S2, frame, {"rooms": o["rooms"], "days": [], "tradeoffs": []})
+            self.assertEqual(T.plan_cost(S2, plan)["total_ils"], S2["group_budget_ils"] - o["left_for_activities_ils"])
+
+
+class HebrewInTerminal(unittest.TestCase):
+    def test_order_of_letters_numbers_and_english(self):
+        for text, drawn in (("שלום", "םולש"), ("סך 16,550 ₪", "₪ 16,550 ךס"), ("עד 2027-06-11 לפחות", "תוחפל 2027-06-11 דע"),
+                            ("(יעל)", "(לעי)"), ("פריט A-ETH-06 סגור", "רוגס A-ETH-06 טירפ")):
+            self.assertEqual(terminal.visual(text), drawn)
+
+    def test_long_lines_wrap_from_the_top(self):
+        rows = terminal.for_terminal("אחת שתיים שלוש ארבע", 10).split("\n")
+        self.assertIn(terminal.visual("אחת"), rows[0])
+        self.assertTrue(all(len(r) == 10 for r in rows))
+
+    def test_files_and_pipes_get_normal_text(self):
+        out = io.StringIO()
+        terminal.say("שלום", file=out)
+        self.assertEqual(out.getvalue(), "שלום\n")
 
 
 class ProofRule(unittest.TestCase):
