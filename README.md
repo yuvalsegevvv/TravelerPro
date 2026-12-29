@@ -24,9 +24,11 @@
 ```bash
 cd your_solution/yourProjectCode
 python run_team.py            # כל ארבעת התרחישים, נשמר ב-your_solution/outputs
-python run_team.py s4 --ask   # שואל מי הלקוח ואיך להריץ, מציג חלופות וממשיך לפי הבחירה
+python run_team.py s4 --ask   # שואל מי הלקוח ואיך להריץ, פותח את החלופות בדפדפן וממשיך לפי הבחירה
 python check_outputs.py       # הבודק הרשמי
 ```
+
+לכל תוכנית נשמר גם דף תצוגה גרפי (`.html`) ב-`runs/stage4/`, והמיקום שלו מודפס בסוף ההרצה.
 
 אפשר להוסיף ל-`run_team.py`: `--via api` (מפתח API), `--client dana` (הלקוח הוא מטייל אחר, או כל שם) ו-`--planner sonnet` (מהיר יותר).
 

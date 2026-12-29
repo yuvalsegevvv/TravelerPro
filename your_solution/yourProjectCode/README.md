@@ -3,7 +3,7 @@
 ## איך מריצים
 1. צריך Python 3.10 ומעלה, ו-Claude Code מחובר לחשבון. במקום Claude Code אפשר מפתח API: `python -m pip install -r requirements.txt`, מעתיקים את `.env.example` ל-`.env` וכותבים בו את המפתח.
 2. `python run_team.py` מריץ את ארבעת התרחישים ושומר ב-`../outputs/`. עם מפתח API מוסיפים `--via api`.
-3. `python run_team.py s4 --ask` שואל מי הלקוח ואיך להריץ, מציג חלופות וממשיך לפי הבחירה.
+3. `python run_team.py s4 --ask` שואל מי הלקוח ואיך להריץ, פותח את החלופות בדפדפן וממשיך לפי הבחירה.
 4. `python check_outputs.py` מריץ את הבודק הרשמי.
 
 Python 3.10+. With Claude Code nothing needs installing. With an API key: `python -m pip install -r requirements.txt`.
@@ -14,7 +14,7 @@ Python 3.10+. With Claude Code nothing needs installing. With an API key: `pytho
 | `render_plan.py` | Renders a plan (and optionally its trace) as one HTML page: checks, travelers vs. caps, budget, tickets, rooms, a per-traveler daily timeline with problems flagged, tradeoffs, and alternatives for infeasible plans. The checks come from the official `validate.py`, imported read-only. |
 | `stage1_single_agent.py` | Stage 1: one text-only call to Claude per scenario (no tools, skills or connections). Saves the raw reply, checks and view under `runs/stage1/`. Prompts are in `prompts/`. Takes `--via` too. |
 | `place_limits.py` | Stage 3: runs the `place_limits` agent alone and checks its answer against the data. Holds its two tools (`place_windows`, `proposal_facts`). The prompt is read from `../stage3-agents/place_limits/agent.md`. Extra inputs are in `agent_inputs/`, runs in `runs/stage3/`. |
-| `run_team.py` | Stage 4: the travel agent's workflow. Runs the team on a scenario and writes `../outputs/`. Also takes the client's decisions, and who the client is (`--client`). |
+| `run_team.py` | Stage 4: the travel agent's workflow. Runs the team on a scenario and writes `../outputs/`. Saves a visual page (`.html`) next to every plan in `runs/stage4/`. Also takes the client's decisions, and who the client is (`--client`). |
 | `claude_calls.py` | The only file that calls Claude: through Claude Code, or through the API with a key (`--via`). |
 | `team_agents.py` | One function per agent: builds its message, calls the model, and keeps only vetoes the data proves. Prompts are read from the `agent.md` files and `travel-agent.md`. |
 | `team_tools.py` | The agents' tools: facts, costs, the final audit and the alternatives. No model calls, and no use of the official validator. |
@@ -43,6 +43,9 @@ python -m unittest discover -s tests                                            
 **Client.** The scenarios name Noa as the organiser. `--client` replaces them as the one who is asked and decides. It takes a
 traveler (id or name) or the name of someone who does not travel, and it does not change who travels. A run with another client is
 saved only in `runs/stage4/`, so `../outputs/` keeps answering the original scenarios.
+
+**Visual page.** Every run prints where its page is. With `--ask` the options open in the browser before the question, and the final
+plan opens at the end. `--no-open` turns that off.
 
 **Claude Code or API key.** `--via claude-code` uses your Claude Code login. `--via api` uses a key from `ANTHROPIC_API_KEY`, or from
 `.env` in this folder (copy `.env.example`), and is billed to that key. Without `--via`: Claude Code if installed, otherwise the API.

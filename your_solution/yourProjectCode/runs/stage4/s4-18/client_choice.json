@@ -1,0 +1,186 @@
+{
+  "relaxes": [
+    "budget"
+  ],
+  "change": [
+    "תקציב הקבוצה עולה מ-17000 ל-22000 ₪"
+  ],
+  "destination": "LON",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-LON-F2",
+      "date": "2027-03-07",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-LON-R2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-LON-3",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "noa"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-07",
+      "items": []
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-LON-01",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "10:00",
+          "end": "13:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-LON-04",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-LON-08",
+          "traveler_ids": [
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "20:00",
+          "end": "22:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-LON-10",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "10:00",
+          "end": "13:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-LON-02",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ],
+          "start": "10:00",
+          "end": "13:00"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "DOC-UK-ETA",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "המלון שנבחר אינו מוגדר כמלון שקט.",
+      "decision": "נועה תלון בחדר ליחיד בלודג' בצ'לסי, ולא תשתתף בבילוי לילי.",
+      "reason": "התקציב של הקבוצה לא מאפשר את המלון השקט."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא תצטרף לבר הקוקטיילים בסוהו.",
+      "decision": "איתי, רן ויעל ילכו לבר בלעדיה.",
+      "reason": "בכניסה לבר יש מדרגות מעבר למגבלה של דנה."
+    }
+  ],
+  "budget": {
+    "total": 21885,
+    "by_category": {
+      "transport": 13500,
+      "lodging": 5680,
+      "activities": 580,
+      "documents": 375,
+      "local_transport": 1750
+    }
+  }
+}

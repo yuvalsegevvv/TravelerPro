@@ -216,6 +216,19 @@ class NoaDecides(unittest.TestCase):
         final, _, _, seen = self.go(lambda: copy.deepcopy(bad))
         self.assertEqual((final["days"], len(seen)), (self.option()["plan"]["days"], 3))
 
+    def test_the_pages_open_only_when_asked(self):
+        plan, tr = self.option()["plan"], R.Trace()
+        tr.add("planner", "propose", "x")
+        folder = Path(tempfile.mkdtemp())
+        with mock.patch.object(R.webbrowser, "open") as opened, mock.patch("sys.stdout", io.StringIO()):
+            page = R.save_page(folder / "p.html", {"scenario_id": "s2", "status": "feasible", **plan}, S2, tr)
+            R.show_page(page, False)
+            self.assertFalse(opened.called)
+            R.ask_client("s2", {"plan": {"status": "feasible"}, "page": page}, open_it=True)
+            opened.assert_called_once_with(page.resolve().as_uri())
+            self.assertIsNone(R.save_page(folder / "q.html", {"status": "feasible", "days": 3}, S2, tr))  # reported, not raised
+        self.assertIn("A-ETH", page.read_text(encoding="utf-8"))
+
     def test_a_stray_enter_does_not_cancel(self):
         with mock.patch("builtins.input", side_effect=["", "9", "x", "2"]), mock.patch("sys.stdout", io.StringIO()):
             self.assertEqual(R.read_choice(4, "נועה"), 2)

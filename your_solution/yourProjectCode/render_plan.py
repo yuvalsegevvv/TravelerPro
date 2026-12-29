@@ -30,7 +30,7 @@ CATEGORIES = ["nature", "culture", "relax", "food", "nightlife"]  # fixed order 
 CAT_HE = {"nature": "טבע", "culture": "תרבות", "relax": "רגיעה", "food": "אוכל", "nightlife": "חיי לילה"}
 CAT_DARK_TEXT = {"food"}  # slot 4 (yellow) takes dark ink
 AXIS_START, AXIS_END = 6 * 60, 24 * 60
-RELAX_HE = {"budget": "חריגה מהתקציב", "passport": "התעלמות מכלל הדרכון", "abroad_only": "יעד בארץ",
+RELAX_HE = {"budget": "הגדלת התקציב", "passport": "בתנאי שהדרכון יחודש", "abroad_only": "יעד בארץ",
             "everyone_travels": "לא כולם נוסעים"}
 ACTION_UI = {"propose": ("•", "neutral", "מציע"), "approve": ("✓", "good", "מאשר"),
              "veto": ("✗", "critical", "פוסל"), "revise": ("↻", "warning", "מתקן"),
@@ -407,7 +407,10 @@ def render(plan: dict, scenario: dict, trace=None, notes=(), schema=(), world=No
               f'<h1>{e(scn["title"])}</h1><p class="muted">{e(scn.get("story", ""))}</p>'
               f'<div class="bigline">{badge}'
               f'{"<span class=dest>יעד: " + e(dest.get("name", plan.get("destination"))) + "</span>" if plan.get("destination") else ""}</div></header>')
-    body = checks_panel(res, notes, schema)
+    # the plan comes first; the checks move to the top only when something failed
+    failed = bool(schema or res["fails"])
+    checks = checks_panel(res, notes, schema)
+    body = checks if failed else ""
     if st == "infeasible":
         vc = "".join(f"<li>{e(x)}</li>" for x in plan.get("violated_constraints", []))
         body += (f'<section class="card ask"><h2>השאלה {e(to_client(scn))}</h2><p class="q">{e(plan.get("question_for_human", "—"))}</p>'
@@ -420,13 +423,15 @@ def render(plan: dict, scenario: dict, trace=None, notes=(), schema=(), world=No
             ok = "✓" if not ar["fails"] else "✗"
             tot = ar["computed"]["total"] if ar["computed"] else None
             tabs.append(f'<button class="tab" data-tab="{n}" aria-selected="{"true" if n == 1 else "false"}">'
-                        f'{ok} חלופה {n}: {e(", ".join(RELAX_HE.get(r, r) for r in rel) or "?")} · {money(tot)}</button>')
+                        f'{ok} חלופה {n}: {e(world.rules["destinations"].get(alt.get("destination"), {}).get("name", "?"))}, {e(", ".join(RELAX_HE.get(r, r) for r in rel) or "?")} · {money(tot)}</button>')
             panes.append(f'<div class="pane" data-pane="{n}"{"" if n == 1 else " hidden"}>'
-                         f'{checks_panel(ar)}{plan_body(world, scn, alt, ar)}</div>')
+                         f'{checks_panel(ar) + plan_body(world, scn, alt, ar) if ar["fails"] else plan_body(world, scn, alt, ar) + checks_panel(ar)}</div>')
         body += (f'<section class="card"><h2>חלופות</h2><div class="tabs" role="tablist">{"".join(tabs)}</div></section>'
                  + "".join(panes)) if alts else ""
     elif st == "feasible":
         body += plan_body(world, scn, plan, res)
+    if not failed:
+        body += checks
     body += trace_section(trace)
     raw = e(json.dumps(plan, ensure_ascii=False, indent=2))
     body += f'<section class="card"><details><summary>ה-JSON המנורמל</summary><pre dir="ltr">{raw}</pre></details></section>'

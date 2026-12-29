@@ -25,6 +25,7 @@ import json
 import re
 import sys
 import time
+import webbrowser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -215,6 +216,23 @@ def write(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def save_page(path: Path, plan: dict, scn: dict, trace: Trace) -> Path | None:
+    """The visual page of a plan. The plan itself is already saved, so a problem here never loses a run."""
+    try:
+        path.write_text(render({k: v for k, v in plan.items() if k not in ("relaxes", "change")}, scn, trace.numbered()), encoding="utf-8")
+        return path
+    except Exception as ex:
+        say(f"the visual page could not be made ({type(ex).__name__}: {ex})")
+        return None
+
+
+def show_page(path: Path | None, open_it: bool) -> None:
+    if path:
+        say(f"visual page: {path}")
+        if open_it:
+            webbrowser.open(path.resolve().as_uri())
+
+
 def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
     scn = apply_decisions(with_client(load_scenario(sid), a.client), a)
     where.set(sid)
@@ -234,6 +252,7 @@ def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
         return f"{sid}: failed, {type(ex).__name__}: {ex} ({folder})", None
     write(folder / f"trip_plan_{sid}.json", plan)
     write(folder / f"trace_{sid}.json", trace.numbered())
+    page = save_page(folder / f"trip_plan_{sid}.html", plan, scn, trace)
     write(folder / "meta.json", {"seconds": round(time.time() - t0), "calls": log.n, "cost_usd": round(log.cost, 4), "planner": A.PLANNER[0], "via": claude_calls.VIA, "client": client_of(scn), "decisions": change})
     if not change:
         write(OUT / f"trip_plan_{sid}.json", plan)
@@ -241,7 +260,7 @@ def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
     acts = [e["action"] for e in trace]
     line = (f"{sid}: {plan['status']} {plan.get('destination', '')} {plan.get('budget', {}).get('total', '')} | {acts.count('veto')} vetoes, "
             f"last round {max(e['round'] for e in trace)} | {log.n} calls, {time.time() - t0:.0f}s, ${log.cost:.2f} | {folder.name}")
-    return line, {"scenario": scn, "plan": plan, "chosen": chosen, "folder": folder}
+    return line, {"scenario": scn, "plan": plan, "chosen": chosen, "folder": folder, "page": page}
 
 
 def apply_decisions(scn: dict, a) -> dict:
@@ -264,7 +283,7 @@ def apply_decisions(scn: dict, a) -> dict:
     return s
 
 
-def continue_from(sid: str, option: dict, folder: Path) -> dict:
+def continue_from(sid: str, option: dict, folder: Path, open_it: bool = False) -> dict:
     """The client chose an alternative: the team goes on from exactly that plan, fills its thin days and checks everything again."""
     scn, chosen, tr = option["scenario"], option["plan"], Trace()
     log = A.Log(folder / "calls_after_choice")
@@ -287,11 +306,10 @@ def continue_from(sid: str, option: dict, folder: Path) -> dict:
     out = {"scenario_id": sid, "status": "feasible", "relaxes": option["relaxes"], "change": option["change"], **final}
     write(folder / f"final_plan_{sid}.json", out)
     write(folder / f"final_trace_{sid}.json", tr.numbered())
-    page = folder / f"final_plan_{sid}.html"
-    page.write_text(render({k: v for k, v in out.items() if k not in ("relaxes", "change")}, scn, tr.numbered(), [], []), encoding="utf-8")
+    page = save_page(folder / f"final_plan_{sid}.html", out, scn, tr)
     say("\n" + T.plan_text(scn, final) + "\n")
     say(f"saved: {folder / f'final_plan_{sid}.json'}")
-    say(f"open in a browser: {page}")
+    show_page(page, open_it)
     return out
 
 
@@ -308,7 +326,8 @@ def read_choice(count: int, name: str) -> int:
         say(f"צריך להקליד מספר מ-0 עד {count}.")
 
 
-def ask_client(sid: str, res: dict) -> None:
+def ask_client(sid: str, res: dict, open_it: bool = False) -> None:
+    show_page(res["page"], open_it)
     plan = res["plan"]
     if plan["status"] == "feasible":
         return
@@ -319,7 +338,7 @@ def ask_client(sid: str, res: dict) -> None:
     if pick:
         option = res["chosen"][pick - 1]
         write(res["folder"] / "client_choice.json", {"relaxes": option["relaxes"], "change": option["change"], **plan["alternatives"][pick - 1]})
-        continue_from(sid, option, res["folder"])
+        continue_from(sid, option, res["folder"], open_it)
     else:
         say("לא נבחרה חלופה. התוכנית נשארת infeasible.")
 
@@ -358,6 +377,7 @@ def main(argv=None) -> int:
     ap.add_argument("--allow", action="append", default=[], metavar="TRAVELER:ITEM", help="relax steps, diet or quiet for one place")
     ap.add_argument("--planner", choices=["haiku", "sonnet"], default="haiku", help="model for the planner; sonnet is faster but costs more")
     ap.add_argument("--client", metavar="NAME", help="who asked for the trip: a traveler (dana), or any other name. Default: the scenario's organiser")
+    ap.add_argument("--no-open", action="store_true", help="with --ask: do not open the visual pages in the browser")
     claude_calls.add_option(ap)
     a = ap.parse_args(argv)
     if a.ask and not a.client:
@@ -370,17 +390,19 @@ def main(argv=None) -> int:
         a.client = None  # the official client, so the official files may be written
     way = claude_calls.choose(a.via or (claude_calls.ask_way() if a.ask else None))
     A.PLANNER = A.SONNET_PLANNER if a.planner == "sonnet" else A.SPECIALIST
-    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner", "via")]
+    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner", "via", "no_open")]
     OUT.mkdir(exist_ok=True)
     say(f"calling Claude through {'the API' if way == 'api' else 'Claude Code'}")
     with progress.running(), ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda sid: one(sid, a, change), a.scenarios))
-    for line, _ in results:
+    for line, res in results:
         say(line)
+        if res and not a.ask:
+            show_page(res["page"], False)
     if a.ask:
         for sid, (_, res) in zip(a.scenarios, results):
             if res:
-                ask_client(sid, res)
+                ask_client(sid, res, open_it=not a.no_open and sys.stdin.isatty())
     return 0 if all(res for _, res in results) else 1
 
 
