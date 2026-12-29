@@ -1,43 +1,41 @@
 {
-  "scenario_id": "s3",
+  "scenario_id": "s2",
   "trip": {
-    "start_date": "2027-03-21",
-    "end_date": "2027-03-25",
+    "start_date": "2027-03-11",
+    "end_date": "2027-03-15",
     "origin": "TLV",
     "note": "5 ימים. יציאה ביום הראשון וחזרה ביום האחרון."
   },
-  "group_budget_ils": 30000,
+  "group_budget_ils": 17500,
   "abroad_only": false,
   "destinations_allowed": [
     "ETH",
     "ATH",
     "LON"
   ],
+  "personal_caps": {
+    "ran": 3200
+  },
   "travelers": [
     {
       "id": "noa",
-      "passport_expires": "2030-08-01",
-      "personal_budget_ils": null
+      "passport_expires": "2030-08-01"
     },
     {
       "id": "dana",
-      "passport_expires": "2031-02-15",
-      "personal_budget_ils": null
+      "passport_expires": "2031-02-15"
     },
     {
       "id": "itai",
-      "passport_expires": "2029-11-30",
-      "personal_budget_ils": null
+      "passport_expires": "2029-11-30"
     },
     {
       "id": "ran",
-      "passport_expires": "2030-05-10",
-      "personal_budget_ils": 6000
+      "passport_expires": "2030-05-10"
     },
     {
       "id": "yael",
-      "passport_expires": "2027-05-20",
-      "personal_budget_ils": null
+      "passport_expires": "2027-05-20"
     }
   ]
 }

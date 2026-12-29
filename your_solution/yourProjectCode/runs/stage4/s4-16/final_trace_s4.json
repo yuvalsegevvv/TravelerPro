@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "הבחירה של דנה: אתונה, יעל: רק אם הדרכון יחודש לפני הנסיעה, בתוקף עד 2027-06-11 לפחות. ממשיכים מהתוכנית הזאת, 16250 ₪",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "14 פעילויות, לינה ב-H-ATH-3, H-ATH-2, עלות 16390 ₪",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16390 ₪ מתוך 17000 ₪, וכל התקרות האישיות נשמרות",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "השוויתי את חמש הפשרות לימים, ללינה, לנתוני המקומות ול-wish_facts. לא מצאתי סתירה וה-audit ריק, ולכן התוכנית מאושרת.",
+    "round": 1
+  }
+]

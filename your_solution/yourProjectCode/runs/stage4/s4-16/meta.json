@@ -1,0 +1,14 @@
+{
+  "seconds": 93,
+  "calls": 26,
+  "cost_usd": 0.3386,
+  "planner": "claude-sonnet-5-6",
+  "via": "claude-code",
+  "client": {
+    "id": "dana",
+    "name": "דנה"
+  },
+  "decisions": [
+    "client=דנה"
+  ]
+}

@@ -13,8 +13,10 @@ from pathlib import Path
 
 import place_limits as P
 import team_tools as T
-from stage1_single_agent import call_claude
+import claude_calls
+from claude_calls import call_claude
 from terminal import progress
+from trip_parser import client_of
 
 SOLUTION = Path(__file__).resolve().parents[1]
 SPECIALIST = ("claude-haiku-5-5", "low")
@@ -24,7 +26,7 @@ SONNET_PLANNER = ("claude-sonnet-5-6", "low")
 DOING = {"vacation_timeframe": "checking flights, passports and prices", "place_limits": "checking opening days and hours",
          "people_limits-fit": "checking stairs, food and quiet for each traveler", "people_limits-budget": "adding up the costs",
          "planner": "choosing rooms and filling the days", "travel_agent-review": "checking the finished plan",
-         "travel_agent-escalate": "writing the question for Noa"}
+         "travel_agent-escalate": "writing the question for the client"}
 
 
 class Log:
@@ -65,7 +67,7 @@ def ask(log: Log, agent: str, message: str, convert, part: str = "", model=SPECI
             with progress.step(f"{agent} is {DOING[agent + ('-' + part if part else '')]}{again}"):
                 out = call_claude(system, text, *model, 600)
         raw = out.get("result") or ""
-        record = {"agent": agent, "part": part, "attempt": attempt, "model": model[0], "effort": model[1],
+        record = {"agent": agent, "part": part, "attempt": attempt, "via": claude_calls.VIA, "model": model[0], "effort": model[1],
                   "seconds": round((out.get("duration_ms") or 0) / 1000, 1), "cost_usd": out.get("total_cost_usd"),
                   "error": None, "message": text, "reply": raw}
         try:
@@ -222,17 +224,20 @@ def escalate(log: Log, scn: dict, stopped: dict, alternatives: list[dict]) -> di
              "travelers": a["plan"]["traveler_ids"], "total_ils": a["plan"]["budget"]["total"],
              "per_traveler_ils": T.plan_cost(a["scenario"], a["plan"])["per_traveler"], "lodging": a["plan"]["lodging"],
              "days": a["plan"]["days"], "tradeoffs": a["plan"]["tradeoffs"]} for n, a in enumerate(alternatives, 1)]
-    message = dump({"scenario": {k: scn[k] for k in ("title", "story", "trip", "group_budget_ils", "abroad_only", "travelers")}
+    client = client_of(scn)
+    message = dump({"client": {**client, "travels": client["id"] in T.ids(scn)}, "scenario": {k: scn[k] for k in ("title", "story", "trip", "group_budget_ils", "abroad_only", "travelers")}
                     | {"client_destination": scn.get("client_destination")},
                     "why the team stopped": stopped, "alternatives": show})
 
     def convert(r):
         present = list(dict.fromkeys(r["present"]))
-        if set(present) != set(range(1, len(show) + 1)):  # hiding a choice would be deciding for Noa
+        if set(present) != set(range(1, len(show) + 1)):  # hiding a choice would be deciding for the client
             raise ValueError(f"present must hold every alternative, 1 to {len(show)}")
         if not r["violated_constraints"] or not r["question"].strip():
             raise ValueError("violated_constraints and question are required")
-        T.hebrew(r["question"], *r["violated_constraints"])
+        if client["name"] not in r["question"]:
+            raise ValueError(f"address the question to {client['name']}, with the name written exactly like this")
+        T.hebrew(r["question"], *r["violated_constraints"], allow=client["name"])
         if re.search(r"\(\d\)|חלופה \d", r["question"]):
             raise ValueError("do not number the alternatives in the question, name them by destination")
         return {k: r[k] for k in ("violated_constraints", "question", "summary")} | {"present": present}

@@ -301,6 +301,9 @@ def parse_reply(text: str, scenario: dict | None = None) -> tuple[dict, list[str
     return plan, notes, schema_errors(plan)
 
 
+ORGANISER = ("מארגנת הטיול", "מארגן הטיול")
+
+
 def load_scenario(ref: str) -> dict:
     """'s2' -> scenarios/s2.json, 's0' -> the example scenario, anything else is a path."""
     p = Path(ref)
@@ -308,6 +311,35 @@ def load_scenario(ref: str) -> dict:
         p = (DATA_ROOT / "output-format" / "example_scenario.json" if ref == "s0"
              else DATA_ROOT / "scenarios" / f"{ref}.json")
     return json.loads(p.read_text(encoding="utf-8"))
+
+
+def client_of(scn: dict) -> dict:
+    """Who asked for the trip and takes the decisions: the one the user named, otherwise the traveler marked as organiser."""
+    return scn.get("client") or next(({"id": t["id"], "name": t["name"]} for t in scn["travelers"]
+                                      if t.get("notes") in ORGANISER), {"id": None, "name": "הלקוח"})
+
+
+def with_client(scn: dict, who: str | None) -> dict:
+    """A copy of the scenario with this client: a traveler (id or name), or any other name for someone who does not travel."""
+    s = copy.deepcopy(scn)
+    who = " ".join((who or "").split())
+    if who:
+        t = next((t for t in s["travelers"] if who.lower() in (t["id"], t["name"])), None)
+        if not t and (len(who) > 40 or not re.fullmatch(r"[^\W\d_]+(?:[ '\"׳״.-]+[^\W\d_]+)*['׳.]?", who)):
+            raise ValueError(f"not a name: {who}")
+        s["client"] = {"id": t["id"], "name": t["name"]} if t else {"id": None, "name": who}
+        for x in s["travelers"]:  # the scenario marks one traveler as organiser, which would contradict the user
+            if x.get("notes") in ORGANISER and x is not t:
+                x["notes"] = ""
+    else:
+        s["client"] = client_of(s)
+    return s
+
+
+def to_client(scn: dict) -> str:
+    """'to <name>' in Hebrew. A name in Latin letters needs a hyphen."""
+    name = client_of(scn)["name"]
+    return ("ל-" if name[0].isascii() else "ל") + name
 
 
 def main(argv=None):

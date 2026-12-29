@@ -98,7 +98,7 @@ def passport_blocked(scn: dict, f: dict) -> list[str]:
 def fit_problems(item: dict, t: dict, scn: dict) -> dict[str, str]:
     """{problem: kind} that the data proves for one traveler and one place."""
     out = {}
-    if [t["id"], item["id"]] in scn.get("relaxed", []):  # Noa approved exactly this traveler and item
+    if [t["id"], item["id"]] in scn.get("relaxed", []):  # the client approved exactly this traveler and item
         return out
     if t["max_steps"] is not None and item["steps"] > t["max_steps"]:
         out["steps"] = "hard"
@@ -378,10 +378,10 @@ def build_plan(scn: dict, frame: dict, p: dict) -> dict:
     return plan
 
 
-def hebrew(*texts: str) -> None:
-    """Text for Noa is in Hebrew. IDs are upper case, so lower case words are leftovers of another language."""
+def hebrew(*texts: str, allow: str = "") -> None:
+    """Text for the client is in Hebrew, except a name (`allow`). IDs are upper case, so lower case words are leftovers of another language."""
     for x in texts:
-        if words := re.findall(r"[A-Za-z_]*[a-z]{2,}[A-Za-z_]*", x):
+        if words := re.findall(r"[A-Za-z_]*[a-z]{2,}[A-Za-z_]*", x.replace(allow, "") if allow else x):
             raise ValueError(f"write in Hebrew only, without {words}: {x[:120]}")
         if "צעדים" in x:
             raise ValueError(f"steps are stairs: write מדרגות, not צעדים: {x[:120]}")
@@ -447,7 +447,7 @@ def place_input(scn: dict, frame: dict, plan: dict | None = None) -> dict:
 def needless_repeats(plan: dict, msg: dict) -> list[dict]:
     """Soft findings: a traveler repeats an activity although the day has something else, or something new is open.
 
-    Meals and nightlife may repeat. Soft means it is worth a revision, but never a reason to stop and ask Noa.
+    Meals and nightlife may repeat. Soft means it is worth a revision, but never a reason to stop and ask the client.
     """
     world, out = places(), []
     for t in plan["traveler_ids"]:
@@ -530,14 +530,14 @@ def final_audit(scn: dict, frame: dict, plan: dict, msg: dict) -> list[dict]:
 
 
 def relax_options(scn: dict, limit: int = 4) -> list[dict]:
-    """Ways to give up something so that a destination becomes possible: the choices Noa will get as full plans."""
+    """Ways to give up something so that a destination becomes possible: the choices the client will get as full plans."""
     out, wanted = [], scn.get("client_destination")
     for f in destination_facts(scn):
         problems, s = destination_problems(scn, f), {**scn, "client_destination": f["code"]}
         relaxes, change = [], []
-        if wanted and f["code"] != wanted:  # only after Noa's own decision, so it never reaches the official outputs
+        if wanted and f["code"] != wanted:  # only after the client's own decision, so it never reaches the official outputs
             relaxes, change = ["destination"], ["מוותרים על היעד שהלקוח ביקש"]
-        elif not problems:  # the destination was possible but the plan was not: more money is what Noa can add
+        elif not problems:  # the destination was possible but the plan was not: more money is what the client can add
             s["group_budget_ils"] = math.ceil(scn["group_budget_ils"] * 1.2 / 500) * 500
             s["travelers"] = [{**t, "personal_budget_ils": t["personal_budget_ils"] and round(t["personal_budget_ils"] * 1.2)}
                               for t in scn["travelers"]]

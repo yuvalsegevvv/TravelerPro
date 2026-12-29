@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "הבחירה של Roni Levi: אתונה, יעל: רק אם הדרכון יחודש לפני הנסיעה, בתוקף עד 2027-06-11 לפחות. ממשיכים מהתוכנית הזאת, 16480 ₪",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "planner",
+    "action": "revise",
+    "summary": "12 פעילויות, לינה ב-H-ATH-3, H-ATH-2, עלות 16480 ₪",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "people_limits",
+    "action": "approve",
+    "summary": "העלות 16480 ₪ מתוך 17000 ₪, וכל התקרות האישיות נשמרות",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "בדקתי את ארבע הפשרות מול ימי התוכנית, הלינה, נתוני המקומות ו-wish_facts, ולא מצאתי סתירה. ממצאי ה-audit ריקים, ולכן התוכנית מאושרת.",
+    "round": 1
+  }
+]

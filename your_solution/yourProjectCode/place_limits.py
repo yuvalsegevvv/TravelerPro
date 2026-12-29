@@ -20,7 +20,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from stage1_single_agent import call_claude
+import claude_calls
+from claude_calls import call_claude
 from trip_parser import DATA_ROOT
 from terminal import say
 
@@ -318,7 +319,9 @@ def main(argv=None) -> int:
     ap.add_argument("--effort", default="low")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--save", action="store_true", help="write the output to test_output.json")
+    claude_calls.add_option(ap)
     a = ap.parse_args(argv)
+    claude_calls.choose(a.via)
     inp = json.loads(a.input.read_text(encoding="utf-8"))
     system, user = prompt_text(), build_message(inp)
     name = "test" if a.input.resolve() == (AGENT / "test_input.json").resolve() else a.input.stem

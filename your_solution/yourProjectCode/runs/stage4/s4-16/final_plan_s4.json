@@ -1,0 +1,290 @@
+{
+  "scenario_id": "s4",
+  "status": "feasible",
+  "relaxes": [
+    "passport"
+  ],
+  "change": [
+    "יעל: רק אם הדרכון יחודש לפני הנסיעה, בתוקף עד 2027-06-11 לפחות"
+  ],
+  "destination": "ATH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ATH-F1",
+      "date": "2027-03-07",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ATH-R2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ATH-3",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "itai"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "hotel_id": "H-ATH-2",
+      "check_in": "2027-03-07",
+      "check_out": "2027-03-11",
+      "rooms": [
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "dana"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-07",
+      "items": [
+        {
+          "activity_id": "A-ATH-03",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "10:15",
+          "end": "12:45"
+        },
+        {
+          "activity_id": "A-ATH-02",
+          "traveler_ids": [
+            "dana"
+          ],
+          "start": "10:15",
+          "end": "12:15"
+        },
+        {
+          "activity_id": "A-ATH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "19:00",
+          "end": "20:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "items": [
+        {
+          "activity_id": "A-ATH-09",
+          "traveler_ids": [
+            "noa"
+          ],
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ATH-04",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "14:30"
+        },
+        {
+          "activity_id": "A-ATH-08",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "20:30",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "items": [
+        {
+          "activity_id": "A-ATH-01",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ATH-09",
+          "traveler_ids": [
+            "dana"
+          ],
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ATH-06",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "14:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "items": [
+        {
+          "activity_id": "A-ATH-05",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "14:00"
+        },
+        {
+          "activity_id": "A-ATH-07",
+          "traveler_ids": [
+            "dana"
+          ],
+          "start": "12:30",
+          "end": "13:30"
+        },
+        {
+          "activity_id": "A-ATH-08",
+          "traveler_ids": [
+            "itai"
+          ],
+          "start": "20:30",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ATH-02",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ],
+          "start": "09:00",
+          "end": "11:00"
+        },
+        {
+          "activity_id": "A-ATH-07",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "ran",
+            "yael"
+          ],
+          "start": "12:30",
+          "end": "13:30"
+        }
+      ]
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "המלון אינו מוגדר שקט.",
+      "decision": "נועה תלון בהוסטל מונסטיראקי.",
+      "reason": "אין בין המלונות המאושרים מלון שקט."
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "נועה לא מצטרפת לברים בגזי.",
+      "decision": "הבילוי הלילי מתוכנן בלעדיה.",
+      "reason": "נועה ביקשה שקט."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא ישנה באותו מלון עם שאר הקבוצה.",
+      "decision": "דנה תלון לבדה במלון מטרופוליס עם מעלית.",
+      "reason": "בהוסטל יש יותר מדרגות ממה שדנה יכולה לעלות."
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא מצטרפת לאקרופוליס, לסיור בפלאקה ולמקדש פוסידון.",
+      "decision": "במקום האקרופוליס היא תבקר בחמאם, ובמקום הסיור במוזיאון האקרופוליס.",
+      "reason": "יש במקומות האלה יותר מדרגות ממה שדנה יכולה לעלות."
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי לא מצטרף לארוחה בגריל.",
+      "decision": "הארוחה בגריל מתוכננת בלעדיו.",
+      "reason": "הגריל אינו מתאים לצמחונים."
+    }
+  ],
+  "budget": {
+    "total": 16390,
+    "by_category": {
+      "transport": 6750,
+      "lodging": 4080,
+      "activities": 4935,
+      "documents": 0,
+      "local_transport": 625
+    }
+  }
+}

@@ -1,11 +1,13 @@
-"""Stage 4: the travel agent runs the team on a scenario and returns a plan, or a question for Noa.
+"""Stage 4: the travel agent runs the team on a scenario and returns a plan, or a question for the client.
 
     python run_team.py                 # s1 to s4 in parallel, written to ../outputs/
     python run_team.py s2
     python run_team.py --planner sonnet    # faster, costs more
-    python run_team.py s4 --ask        # stop, ask Noa, go on from the chosen plan and show the final one
+    python run_team.py s4 --ask        # stop, ask the client, go on from the chosen plan and show the final one
+    python run_team.py s4 --client dana    # who asked for the trip: a traveler, or any other name
+    python run_team.py --via api           # call Claude with an API key instead of Claude Code
 
-Noa's decisions start a new run. It is saved under runs/stage4/ only, because the official files must answer the
+A different client or a decision starts a new run. It is saved under runs/stage4/ only, because the official files must answer the
 original scenario:
     python run_team.py s4 --destination LON --budget 23000
     python run_team.py s4 --domestic-ok
@@ -26,10 +28,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import claude_calls
 import team_agents as A
 import team_tools as T
 from render_plan import render
-from trip_parser import load_scenario
+from trip_parser import client_of, load_scenario, to_client, with_client
 from terminal import progress, say, where
 
 HERE = Path(__file__).resolve().parent
@@ -179,9 +182,9 @@ def run(scn: dict, log: A.Log) -> tuple[dict, Trace, list[dict]]:
         return {"scenario_id": sid, "status": "feasible", **res["plan"]}, tr, []
 
     options = T.relax_options(scn)
-    tr.add("travel_agent", "revise", f"אי אפשר לעמוד בכל האילוצים. מכין {len(options)} חלופות מלאות לנועה")
+    tr.add("travel_agent", "revise", f"אי אפשר לעמוד בכל האילוצים. מכין {len(options)} חלופות מלאות {to_client(scn)}")
 
-    progress.line(f"planning {len(options)} complete alternatives for Noa, at the same time")
+    progress.line(f"planning {len(options)} complete alternatives for the client, at the same time")
 
     def develop(o):
         sub = Trace()
@@ -198,11 +201,11 @@ def run(scn: dict, log: A.Log) -> tuple[dict, Trace, list[dict]]:
             tr.append({**e, "summary": f"[חלופה {n}: {o['destination']}, {'; '.join(o['change'])}] {e['summary']}"})
     ready = [o for o, _ in done if "plan" in o]
     if len(ready) < 2:
-        raise RuntimeError(f"{sid}: only {len(ready)} alternative could be completed, Noa needs at least 2")
+        raise RuntimeError(f"{sid}: only {len(ready)} alternative could be completed, the client needs at least 2")
     stopped = {k: v for k, v in res.items() if k != "stop"}
     q = A.escalate(log, scn, stopped, ready)
     chosen = [ready[n - 1] for n in q["present"]]
-    tr.add("travel_agent", "escalate", f"{q['summary']} השאלה לנועה: {q['question']}")
+    tr.add("travel_agent", "escalate", f"{q['summary']} השאלה {to_client(scn)}: {q['question']}")
     return {"scenario_id": sid, "status": "infeasible", "violated_constraints": q["violated_constraints"],
             "question_for_human": q["question"],
             "alternatives": [{"relaxes": o["relaxes"], **o["plan"]} for o in chosen]}, tr, chosen
@@ -213,7 +216,7 @@ def write(path: Path, data) -> None:
 
 
 def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
-    scn = apply_decisions(load_scenario(sid), a)
+    scn = apply_decisions(with_client(load_scenario(sid), a.client), a)
     where.set(sid)
     n = 1
     while True:  # mkdir is the lock, so scenarios can run in parallel
@@ -231,18 +234,18 @@ def one(sid: str, a, change: list[str]) -> tuple[str, dict | None]:
         return f"{sid}: failed, {type(ex).__name__}: {ex} ({folder})", None
     write(folder / f"trip_plan_{sid}.json", plan)
     write(folder / f"trace_{sid}.json", trace.numbered())
-    write(folder / "meta.json", {"seconds": round(time.time() - t0), "calls": log.n, "cost_usd": round(log.cost, 4), "planner": A.PLANNER[0], "decisions": change})
+    write(folder / "meta.json", {"seconds": round(time.time() - t0), "calls": log.n, "cost_usd": round(log.cost, 4), "planner": A.PLANNER[0], "via": claude_calls.VIA, "client": client_of(scn), "decisions": change})
     if not change:
         write(OUT / f"trip_plan_{sid}.json", plan)
         write(OUT / f"trace_{sid}.json", trace.numbered())
     acts = [e["action"] for e in trace]
     line = (f"{sid}: {plan['status']} {plan.get('destination', '')} {plan.get('budget', {}).get('total', '')} | {acts.count('veto')} vetoes, "
             f"last round {max(e['round'] for e in trace)} | {log.n} calls, {time.time() - t0:.0f}s, ${log.cost:.2f} | {folder.name}")
-    return line, {"plan": plan, "chosen": chosen, "folder": folder}
+    return line, {"scenario": scn, "plan": plan, "chosen": chosen, "folder": folder}
 
 
 def apply_decisions(scn: dict, a) -> dict:
-    """Noa's answers, applied to a copy of the scenario."""
+    """The client's answers, applied to a copy of the scenario."""
     s = copy.deepcopy(scn)
     if a.budget:
         s["group_budget_ils"] = a.budget
@@ -262,24 +265,24 @@ def apply_decisions(scn: dict, a) -> dict:
 
 
 def continue_from(sid: str, option: dict, folder: Path) -> dict:
-    """Noa chose an alternative: the team goes on from exactly that plan, fills its thin days and checks everything again."""
+    """The client chose an alternative: the team goes on from exactly that plan, fills its thin days and checks everything again."""
     scn, chosen, tr = option["scenario"], option["plan"], Trace()
     log = A.Log(folder / "calls_after_choice")
-    tr.add("travel_agent", "propose", f"נועה בחרה: {CITY_HE[option['destination']]}, {'; '.join(option['change'])}. ממשיכים מהתוכנית הזאת, {chosen['budget']['total']} ₪")
+    tr.add("travel_agent", "propose", f"הבחירה של {client_of(scn)['name']}: {CITY_HE[option['destination']]}, {'; '.join(option['change'])}. ממשיכים מהתוכנית הזאת, {chosen['budget']['total']} ₪")
     where.set(f"{sid}, {CITY[option['destination']]}")
-    note = {"problem": "noa_chose_this_plan", "what_to_do": "Noa chose previous_plan. Keep its rooms and everything that works. Use the money "
+    note = {"problem": "client_chose_this_plan", "what_to_do": "The client chose previous_plan. Keep its rooms and everything that works. Use the money "
             "that is left to fill thin_spots, free activities first. Change nothing else, and return it unchanged if nothing can be improved.",
             "money_left_ils": scn["group_budget_ils"] - chosen["budget"]["total"], "thin_spots": T.thin_spots(chosen, option["base"]["msg"])}
     final = None
     with progress.running():
-        progress.line("Noa has decided. The team goes on with this plan")
+        progress.line("The client has decided. The team goes on with this plan")
         try:
             final = plan_and_check(log, scn, tr, option["base"], option["draft"], [note]).get("plan")
         except RuntimeError as ex:
             tr.add("travel_agent", "veto", f"השיפור לא הושלם: {ex}")
         if not final:  # the chosen plan already passed every check
-            progress.line("the changes did not pass the checks, so the plan Noa chose stays as it was")
-            tr.add("travel_agent", "approve", "השינויים לא עברו את הבדיקות. נשארת התוכנית שנועה בחרה, שכבר אושרה", max(e["round"] for e in tr))
+            progress.line("the changes did not pass the checks, so the chosen plan stays as it was")
+            tr.add("travel_agent", "approve", "השינויים לא עברו את הבדיקות. נשארת התוכנית שנבחרה, שכבר אושרה", max(e["round"] for e in tr))
             final = chosen
     out = {"scenario_id": sid, "status": "feasible", "relaxes": option["relaxes"], "change": option["change"], **final}
     write(folder / f"final_plan_{sid}.json", out)
@@ -292,10 +295,10 @@ def continue_from(sid: str, option: dict, folder: Path) -> dict:
     return out
 
 
-def read_choice(count: int) -> int:
+def read_choice(count: int, name: str) -> int:
     """Ask until the answer is a number from 0 to count, so that a stray Enter does not throw the run away."""
     while True:
-        say("\nההחלטה של נועה (מספר חלופה, 0 לביטול):")
+        say(f"\nההחלטה של {name} (מספר חלופה, 0 לביטול):")
         try:
             answer = input("> ").strip()
         except EOFError:
@@ -305,20 +308,39 @@ def read_choice(count: int) -> int:
         say(f"צריך להקליד מספר מ-0 עד {count}.")
 
 
-def ask_noa(sid: str, res: dict) -> None:
+def ask_client(sid: str, res: dict) -> None:
     plan = res["plan"]
     if plan["status"] == "feasible":
         return
     say("\n" + plan["question_for_human"] + "\n")
     for n, o in enumerate(res["chosen"], 1):
         say(f"  {n}. {CITY_HE[o['destination']]}: {'; '.join(o['change'])}. סה\"כ {o['plan']['budget']['total']} ₪")
-    pick = read_choice(len(res["chosen"]))
+    pick = read_choice(len(res["chosen"]), client_of(res["scenario"])["name"])
     if pick:
         option = res["chosen"][pick - 1]
-        write(res["folder"] / "noa_choice.json", {"relaxes": option["relaxes"], "change": option["change"], **plan["alternatives"][pick - 1]})
+        write(res["folder"] / "client_choice.json", {"relaxes": option["relaxes"], "change": option["change"], **plan["alternatives"][pick - 1]})
         continue_from(sid, option, res["folder"])
     else:
         say("לא נבחרה חלופה. התוכנית נשארת infeasible.")
+
+
+def who_is_client(scn: dict) -> str | None:
+    """Let the user say in the terminal who they are. Enter keeps the scenario's organiser."""
+    say("\nמי מזמין את הטיול?")
+    for n, t in enumerate(scn["travelers"], 1):
+        say(f"  {n}. {t['name']}")
+    say(f"מספר, שם אחר, או Enter כדי להשאיר את {client_of(scn)['name']}:")
+    while True:
+        try:
+            answer = input("> ").strip()
+        except EOFError:
+            return None
+        if answer.isdecimal() and 1 <= int(answer) <= len(scn["travelers"]):
+            answer = scn["travelers"][int(answer) - 1]["id"]
+        try:
+            return with_client(scn, answer)["client"]["name"] if answer else None
+        except ValueError:
+            say(f"צריך להקליד מספר מ-1 עד {len(scn['travelers'])}, או שם.")
 
 
 def main(argv=None) -> int:
@@ -327,18 +349,30 @@ def main(argv=None) -> int:
             s.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("scenarios", nargs="*", default=["s1", "s2", "s3", "s4"])
-    ap.add_argument("--ask", action="store_true", help="human in the loop: ask Noa in the terminal when the team stops, then go on from the choice")
-    ap.add_argument("--budget", type=int, help="new group budget, the cap Noa sets")
+    ap.add_argument("--ask", action="store_true", help="interactive: ask who the client is and how to call Claude, ask the client when the team stops, and go on from the choice")
+    ap.add_argument("--budget", type=int, help="new group budget, the cap the client sets")
     ap.add_argument("--destination", choices=["ETH", "ATH", "LON"], help="the client insists on this destination")
     ap.add_argument("--domestic-ok", action="store_true", help='give up "abroad only"')
     ap.add_argument("--without", action="append", default=[], metavar="TRAVELER")
     ap.add_argument("--passport-renewed", action="append", default=[], metavar="TRAVELER")
     ap.add_argument("--allow", action="append", default=[], metavar="TRAVELER:ITEM", help="relax steps, diet or quiet for one place")
     ap.add_argument("--planner", choices=["haiku", "sonnet"], default="haiku", help="model for the planner; sonnet is faster but costs more")
+    ap.add_argument("--client", metavar="NAME", help="who asked for the trip: a traveler (dana), or any other name. Default: the scenario's organiser")
+    claude_calls.add_option(ap)
     a = ap.parse_args(argv)
+    if a.ask and not a.client:
+        a.client = who_is_client(load_scenario(a.scenarios[0]))
+    try:
+        same = with_client(load_scenario(a.scenarios[0]), a.client)["client"] == client_of(load_scenario(a.scenarios[0]))
+    except ValueError as ex:
+        ap.error(str(ex))
+    if same:
+        a.client = None  # the official client, so the official files may be written
+    way = claude_calls.choose(a.via or (claude_calls.ask_way() if a.ask else None))
     A.PLANNER = A.SONNET_PLANNER if a.planner == "sonnet" else A.SPECIALIST
-    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner")]
+    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner", "via")]
     OUT.mkdir(exist_ok=True)
+    say(f"calling Claude through {'the API' if way == 'api' else 'Claude Code'}")
     with progress.running(), ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda sid: one(sid, a, change), a.scenarios))
     for line, _ in results:
@@ -346,7 +380,7 @@ def main(argv=None) -> int:
     if a.ask:
         for sid, (_, res) in zip(a.scenarios, results):
             if res:
-                ask_noa(sid, res)
+                ask_client(sid, res)
     return 0 if all(res for _, res in results) else 1
 
 

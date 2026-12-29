@@ -1,0 +1,14 @@
+{
+  "seconds": 87,
+  "calls": 26,
+  "cost_usd": 0.3051,
+  "planner": "claude-sonnet-5-6",
+  "via": "claude-code",
+  "client": {
+    "id": null,
+    "name": "Roni Levi"
+  },
+  "decisions": [
+    "client=Roni Levi"
+  ]
+}

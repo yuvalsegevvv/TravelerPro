@@ -14,7 +14,8 @@
 - `timeframe`: `start_date`, `end_date`, `available_from`, `available_until`.
 - `money_left`: מה נשאר לקבוצה ולמי שיש תקרה, אחרי תחבורה, תחבורה מקומית ומסמכים.
 - `blocked_destinations`: כל יעד שנפסל, והסיבה.
-- אם אין יעד אפשרי: `destination` הוא `null`, וסוכן הנסיעות פונה לנועה.
+- אם אין יעד אפשרי: `destination` הוא `null`, וסוכן הנסיעות פונה ללקוח.
+- `why`: הנימוק לבחירה. `rejected`: פסילות שהנתונים לא הוכיחו, ולכן לא נכנסו לתוקף.
 
 ## כלים ונתונים שמותר לו להשתמש בהם
 `destination_facts` (קוד, `yourProjectCode/team_tools.py`): לכל יעד, תאריך הדרכון הנדרש, מסמכים, וכל צירוף של הלוך וחזור שפועל בתאריכים, עם השעות והעלות המינימלית. הנתונים: `transport.json`, `rules.json`, ומ-`hotels.json` רק המחיר של החדרים הזולים.

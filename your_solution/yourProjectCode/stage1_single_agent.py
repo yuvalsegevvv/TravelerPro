@@ -1,10 +1,9 @@
 """Stage 1: one prompt-only agent (no tools) plans a trip; we record where it breaks.
 
-The model runs through the Claude Code CLI in print mode, so it uses your Claude subscription login
-(no API key). Each run is saved under runs/stage1/<scenario>-<n>/:
+The model runs through Claude Code or the API (--via, see claude_calls.py). Each run is saved under runs/stage1/<scenario>-<n>/:
     input.txt      the exact system prompt and user message
     raw.txt        the agent's reply, exactly as returned (quote failures from here)
-    meta.json      model, effort, duration, usage and cost reported by the CLI
+    meta.json      model, effort, duration, usage and cost
     trip_plan.json the reply normalized by trip_parser (format only)
     checks.txt     what the official validator says
     view.html      the visual view (render_plan)
@@ -20,14 +19,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-import subprocess
 import sys
-import tempfile
-import time
 from pathlib import Path
 
+import claude_calls
 import render_plan
+from claude_calls import call_claude
 from trip_parser import DATA_ROOT, ParseError, load_scenario, parse_reply
 from terminal import say
 
@@ -57,28 +54,6 @@ def build_user_message(scenario: dict, with_format: bool) -> str:
 
 def full_input(system: Path, user: str) -> str:
     return f"===== SYSTEM PROMPT =====\n{system.read_text(encoding='utf-8').strip()}\n\n===== USER MESSAGE =====\n{user}\n"
-
-
-def call_claude(system: Path, prompt: str, model: str, effort: str, timeout: int) -> dict:
-    exe = shutil.which("claude")
-    if not exe:
-        raise SystemExit("claude CLI not found on PATH")
-    cmd = [exe, "-p", "--model", model, "--tools", "",
-           "--system-prompt-file", str(system), "--output-format", "json",
-           "--no-session-persistence",
-           # text only: no MCP connections, skills, user settings or plugins
-           "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "", "--restricted"]
-    if effort != "none":  # Haiku 4.5 has no effort setting
-        cmd += ["--effort", effort]
-    with tempfile.TemporaryDirectory() as cwd:  # empty folder: no project files or CLAUDE.md
-        t0 = time.time()
-        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                           cwd=cwd, timeout=timeout)
-    if p.returncode != 0 and not p.stdout.strip():
-        raise RuntimeError(f"claude exited {p.returncode}: {p.stderr.strip()[:500]}")
-    out = json.loads(p.stdout)
-    out["_wall_seconds"] = round(time.time() - t0, 1)
-    return out
 
 
 def run_one(sid: str, n: int, prompt: str, model: str, effort: str, timeout: int) -> dict:
@@ -126,7 +101,9 @@ def main(argv=None):
     ap.add_argument("--model", default="claude-haiku-5-5")
     ap.add_argument("--effort", default="low", help='low..max, or "none" to leave it out (Haiku 4.5 has no effort setting)')
     ap.add_argument("--timeout", type=int, default=900)
+    claude_calls.add_option(ap)
     a = ap.parse_args(argv)
+    claude_calls.choose(a.via)
     for sid in a.scenarios:
         existing = [int(p.name.split("-")[1]) for p in RUNS.glob(f"{sid}-*") if p.name.split("-")[1].isdigit()]
         start = max(existing, default=0) + 1

@@ -4,6 +4,20 @@
 `people_limits` מופיע פעמיים כי הוא רץ בשתי קריאות נפרדות: התאמה לפני השיבוץ, ותקציב אחריו.
 הצמתים הצהובים הם עצירות שבהן נועה מחליטה.
 
+## מי מדבר עם מי
+
+```mermaid
+flowchart TD
+    TA["סוכן הנסיעות<br/>travel_agent"]
+    VT["מסגרת החופשה<br/>vacation_timeframe"] <--> TA
+    PL["מגבלות המקום<br/>place_limits"] <--> TA
+    PP["מגבלות המטיילים<br/>people_limits"] <--> TA
+    PN["המשבץ<br/>planner"] <--> TA
+    TA <-->|"שאלה והחלטה"| H(["נועה"])
+    classDef human fill:#fff3cd,stroke:#b8860b,color:#191919
+    class H human
+```
+
 ## סדר העבודה
 
 ```mermaid

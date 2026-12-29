@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+import claude_calls
 import place_limits as P
 import team_agents as A
 import team_tools as T
@@ -70,7 +71,7 @@ def test_vacation_timeframe(log, scn):
     got = {c: set(b["problems"]) for c, b in out["blocked_destinations"].items()}
     bad = [] if got == want else [f"blocked {got}, data says {want}"]
     return {k: scn[k] for k in ("scenario_id", "trip", "group_budget_ils", "abroad_only", "destinations_allowed")} | {
-        "travelers": [{k: t[k] for k in ("id", "passport_expires", "personal_budget_ils")} for t in scn["travelers"]]}, out, bad
+        "personal_caps": T.caps(scn), "travelers": [{k: t[k] for k in ("id", "passport_expires")} for t in scn["travelers"]]}, out, bad
 
 
 def test_people_limits(log, scn):
@@ -94,7 +95,7 @@ def test_planner(log, scn):
     items = [a["activity_id"] for a in place["activities"]] + [h["hotel_id"] for h in place["hotels"]]
     msg = T.planner_message(scn, frame, place, true_blocks(scn, items))
     out = A.planner(log, scn, msg)
-    return msg, out, [json.dumps(f, ensure_ascii=False) for f in T.final_audit(scn, frame, T.build_plan(scn, frame, out), msg)]
+    return T.planner_view(msg), out, [json.dumps(f, ensure_ascii=False) for f in T.final_audit(scn, frame, T.build_plan(scn, frame, out), msg)]
 
 
 def rejected(out) -> list:
@@ -112,7 +113,9 @@ def main(argv=None) -> int:
     ap.add_argument("agent", choices=tests)
     ap.add_argument("--scenario", default="s2")
     ap.add_argument("--save", action="store_true")
+    claude_calls.add_option(ap)
     a = ap.parse_args(argv)
+    claude_calls.choose(a.via)
     n = 1
     while True:
         folder = RUNS / a.agent / f"{a.scenario}-{n}"

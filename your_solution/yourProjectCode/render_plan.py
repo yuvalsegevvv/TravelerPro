@@ -2,7 +2,7 @@
 
 The page shows the plan the way a person reads a trip: travelers and their limits, budget against
 the caps, tickets, who sleeps where, a per-traveler timeline for each day, tradeoffs, and for an
-infeasible plan the question for Noa plus every alternative. Every check comes from the official
+infeasible plan the question for the client plus every alternative. Every check comes from the official
 validator (instructions_and_data/selfValidationTool/validate.py, imported read-only), so what is red
 here is what grading would flag.
 
@@ -19,7 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-from trip_parser import DATA_ROOT, ParseError, load_scenario, parse_reply
+from trip_parser import DATA_ROOT, ParseError, client_of, load_scenario, parse_reply, to_client
 from terminal import say
 
 _spec = importlib.util.spec_from_file_location("trip_validate", DATA_ROOT / "selfValidationTool" / "validate.py")
@@ -34,7 +34,7 @@ RELAX_HE = {"budget": "חריגה מהתקציב", "passport": "התעלמות �
             "everyone_travels": "לא כולם נוסעים"}
 ACTION_UI = {"propose": ("•", "neutral", "מציע"), "approve": ("✓", "good", "מאשר"),
              "veto": ("✗", "critical", "פוסל"), "revise": ("↻", "warning", "מתקן"),
-             "escalate": ("⇧", "serious", "מעביר לנועה")}
+             "escalate": ("⇧", "serious", "מעביר להחלטה")}
 
 e = lambda x: html.escape(str(x), quote=True)  # noqa: E731
 
@@ -397,7 +397,7 @@ def render(plan: dict, scenario: dict, trace=None, notes=(), schema=(), world=No
     dest = world.rules["destinations"].get(plan.get("destination"), {})
     st = plan.get("status")
     badge = (status_badge("good", "✓", "feasible: יש תוכנית") if st == "feasible"
-             else status_badge("serious", "⇧", "infeasible: צריך החלטה של נועה") if st == "infeasible"
+             else status_badge("serious", "⇧", f"infeasible: צריך החלטה של {client_of(scn)['name']}") if st == "infeasible"
              else status_badge("critical", "✗", f"status לא תקין: {st}"))
     trip = scn["trip"]
     d0, d1 = V.d_of(trip["start_date"]), V.d_of(trip["end_date"])
@@ -410,7 +410,7 @@ def render(plan: dict, scenario: dict, trace=None, notes=(), schema=(), world=No
     body = checks_panel(res, notes, schema)
     if st == "infeasible":
         vc = "".join(f"<li>{e(x)}</li>" for x in plan.get("violated_constraints", []))
-        body += (f'<section class="card ask"><h2>השאלה לנועה</h2><p class="q">{e(plan.get("question_for_human", "—"))}</p>'
+        body += (f'<section class="card ask"><h2>השאלה {e(to_client(scn))}</h2><p class="q">{e(plan.get("question_for_human", "—"))}</p>'
                  f'<h3>אילוצים שלא מתקיימים</h3><ul>{vc or "<li class=muted>לא צוינו</li>"}</ul></section>')
         alts = plan.get("alternatives", [])
         tabs, panes = [], []
