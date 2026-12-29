@@ -17,20 +17,51 @@
 הפרויקט מבוסס קוד: Python. הקוד מריץ את סדר העבודה וקורא ל-Haiku ול-Sonnet באחת משתי דרכים, לפי בחירת המשתמש: Claude Code (`claude -p`) או ה-API של Claude. פונקציות בקוד מחשבות עובדות כמו מחירים, שעות ודרכונים, והמודלים מחליטים לפיהן. בזמן ריצה מודפס מה כל סוכן עושה. הפרויקט נבנה בעזרת Claude Code.
 
 ## איך מריצים
-צריך Python 3.10 ומעלה, ואחת משתי האפשרויות:
-- **Claude Code** [מותקן](https://code.claude.com/docs) ומחובר לחשבון, בלי מפתח API. זו ברירת המחדל אם הוא מותקן.
-- **מפתח API**: מריצים `python -m pip install -r requirements.txt`, מעתיקים את `your_solution/yourProjectCode/.env.example` ל-`.env` באותה תיקייה וכותבים בו את המפתח (או מגדירים `ANTHROPIC_API_KEY`). השימוש מחויב לפי המפתח.
+
+**1. הכנה.** צריך Python 3.10 ומעלה. נכנסים לתיקיית הקוד:
 
 ```bash
 cd your_solution/yourProjectCode
-python run_team.py            # כל ארבעת התרחישים, נשמר ב-your_solution/outputs
-python run_team.py s4 --ask   # שואל מי הלקוח ואיך להריץ, פותח את החלופות בדפדפן וממשיך לפי הבחירה
-python check_outputs.py       # הבודק הרשמי
 ```
 
-לכל תוכנית נשמר גם דף תצוגה גרפי (`.html`) ב-`runs/stage4/`, והמיקום שלו מודפס בסוף ההרצה.
+**2. חיבור ל-Claude.** בוחרים אחת משתי הדרכים:
+- **Claude Code:** [מתקינים](https://code.claude.com/docs) ומתחברים לחשבון. אין צורך במשהו נוסף.
+- **מפתח API:** מריצים את שתי הפקודות האלה, כותבים את המפתח בקובץ `.env` שנוצר, ומוסיפים `--via api` לכל הרצה. השימוש מחויב לפי המפתח.
 
-אפשר להוסיף ל-`run_team.py`: `--via api` (מפתח API), `--client dana` (הלקוח הוא מטייל אחר, או כל שם) ו-`--planner sonnet` (מהיר יותר).
+```bash
+python -m pip install -r requirements.txt
+cp .env.example .env
+```
+
+**3. הרצה.** תכנון של כל ארבעת התרחישים. התוכניות נשמרות ב-`your_solution/outputs`:
+
+```bash
+python run_team.py
+```
+
+הרצה עם שאלות ללקוח. בתרחיש 4 אין תוכנית שעומדת בכל הדרישות, ולכן הצוות מציג חלופות, הלקוח בוחר אחת, והתכנון ממשיך ממנה:
+
+```bash
+python run_team.py s4 --ask
+```
+
+בדיקת התוכניות שנשמרו בבודק הרשמי של האתגר:
+
+```bash
+python check_outputs.py
+```
+
+**אפשרויות עיקריות של `run_team.py`**
+
+| אפשרות | מה היא עושה |
+|---|---|
+| `s1` `s2` `s3` `s4` | מריץ רק את התרחישים שנכתבו. בלי זה רצים כולם |
+| `--ask` | שואל מי הלקוח ואיך להתחבר ל-Claude, ונותן ללקוח להחליט |
+| `--client dana` | קובע מי הלקוח: אחד המטיילים, או כל שם אחר |
+| `--via api` | מתחבר עם מפתח API |
+| `--planner sonnet` | תכנון מהיר יותר, במחיר גבוה יותר |
+
+בסוף כל הרצה מודפס המיקום של דף תצוגה גרפי לכל תוכנית. הרשימה המלאה נמצאת ב-[README של הקוד](your_solution/yourProjectCode/README.md#options-of-run_teampy).
 
 ---
 

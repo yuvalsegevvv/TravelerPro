@@ -1,12 +1,44 @@
 # yourProjectCode
 
 ## איך מריצים
-1. צריך Python 3.10 ומעלה, ו-Claude Code מחובר לחשבון. במקום Claude Code אפשר מפתח API: `python -m pip install -r requirements.txt`, מעתיקים את `.env.example` ל-`.env` וכותבים בו את המפתח.
-2. `python run_team.py` מריץ את ארבעת התרחישים ושומר ב-`../outputs/`. עם מפתח API מוסיפים `--via api`.
-3. `python run_team.py s4 --ask` שואל מי הלקוח ואיך להריץ, פותח את החלופות בדפדפן וממשיך לפי הבחירה.
-4. `python check_outputs.py` מריץ את הבודק הרשמי.
+1. צריך Python 3.10 ומעלה, ו-Claude Code מחובר לחשבון. כל הפקודות רצות מהתיקייה הזאת.
+2. אין Claude Code? מתקינים עם `python -m pip install -r requirements.txt`, מעתיקים את `.env.example` ל-`.env`, כותבים בו מפתח API, ומוסיפים `--via api` לכל הרצה.
+3. מתכננים את ארבעת התרחישים: `python run_team.py`. התוכניות נשמרות ב-`../outputs/`.
+4. נותנים ללקוח לבחור בין חלופות: `python run_team.py s4 --ask`.
+5. בודקים את התוכניות בבודק הרשמי: `python check_outputs.py`.
 
-Python 3.10+. With Claude Code nothing needs installing. With an API key: `python -m pip install -r requirements.txt`.
+## Options of `run_team.py`
+
+`python run_team.py [scenarios] [options]`. Scenarios are `s1`, `s2`, `s3`, `s4`. With none, all four run.
+
+**How to run**
+
+| Option | What it does |
+|---|---|
+| `--ask` | Asks who the client is and how to reach Claude. If no plan fits every rule, the client picks an alternative and the team continues from it. |
+| `--client NAME` | Who ordered the trip and decides: a traveler (`dana`) or any other name. Default: Noa. It does not change who travels. |
+| `--via claude-code` or `--via api` | Use your Claude Code login, or an API key. Default: Claude Code if installed, otherwise the API. |
+| `--planner sonnet` | Faster planning at a higher cost. Default: `haiku`. |
+| `--no-open` | With `--ask`: do not open the visual pages in the browser. |
+
+**What the client agrees to change**
+
+| Option | What it does | Example |
+|---|---|---|
+| `--destination CODE` | Insist on Eilat (`ETH`), Athens (`ATH`) or London (`LON`) | `--destination LON` |
+| `--budget AMOUNT` | Set a new group budget, in ILS | `--budget 23000` |
+| `--domestic-ok` | Give up "abroad only" | `--domestic-ok` |
+| `--without NAME` | Plan without this traveler | `--without yael` |
+| `--passport-renewed NAME` | Assume this traveler renews their passport | `--passport-renewed yael` |
+| `--allow NAME:ITEM` | Accept one place despite this traveler's steps, diet or quiet limit | `--allow dana:A-ETH-03` |
+
+Options can be combined: `python run_team.py s4 --destination LON --budget 23000`. In this table, travelers are `noa`, `dana`, `itai`, `ran` or `yael`, and item codes are in the visual page of a plan.
+
+**Where results are saved**
+- Every run gets its own folder in `runs/stage4/`, with the plan, a visual page (`.html`) and every model call.
+- `../outputs/` is updated only when the client is the original one and nothing was changed, because it must answer the original scenarios.
+
+## Files
 
 | File | What it does |
 |---|---|
@@ -23,31 +55,15 @@ Python 3.10+. With Claude Code nothing needs installing. With an API key: `pytho
 | `test_agents_live.py` | Stage 3: runs `vacation_timeframe`, `people_limits` or `planner` alone and checks the answer. |
 | `samples/` | `messy_reply_s0.txt` (a sloppy reply that normalizes into the example) and `flawed_reply_s0.txt` (typical single-agent mistakes), each with its rendered `.html`. |
 
-## All the commands
+## Other commands
 
-```bash
-cd your_solution/yourProjectCode
-python stage1_single_agent.py s2 s3                                              # stage 1, Haiku 5.5
-python place_limits.py                                                          # stage 3, place_limits test
-python run_team.py                                                              # stage 4, s1 to s4, writes ../outputs/
-python run_team.py --planner sonnet                                             # faster: the planner uses Sonnet too
-python run_team.py s4 --ask                                                     # interactive: asks who the client is and how to call Claude, then lets the client choose
-python run_team.py s4 --client dana                                             # the client is a traveler, or any other name
-python run_team.py --via api                                                    # call Claude with an API key
-python check_outputs.py                                                         # official check of ../outputs/
-python trip_parser.py reply.txt --scenario s2 -o ../outputs/trip_plan_s2.json   # normalize + schema check
-python render_plan.py reply.txt --scenario s2 --trace ../outputs/trace_s2.json -o s2.html   # visual view
-python -m unittest discover -s tests                                             # tests
-```
+| Command | What it does |
+|---|---|
+| `python stage1_single_agent.py s2 s3` | Stage 1: the single agent on two scenarios |
+| `python place_limits.py` | Stage 3: test the `place_limits` agent alone |
+| `python test_agents_live.py planner` | Stage 3: test `planner`, `people_limits` or `vacation_timeframe` alone |
+| `python -m unittest discover -s tests` | Offline tests, no calls to Claude |
+| `python trip_parser.py reply.txt --scenario s2 -o plan.json` | Turn a raw reply into a plan file |
+| `python render_plan.py plan.json --scenario s2 -o plan.html` | Make the visual page of a plan file |
 
-**Client.** The scenarios name Noa as the organiser. `--client` replaces them as the one who is asked and decides. It takes a
-traveler (id or name) or the name of someone who does not travel, and it does not change who travels. A run with another client is
-saved only in `runs/stage4/`, so `../outputs/` keeps answering the original scenarios.
-
-**Visual page.** Every run prints where its page is. With `--ask` the options open in the browser before the question, and the final
-plan opens at the end. `--no-open` turns that off.
-
-**Claude Code or API key.** `--via claude-code` uses your Claude Code login. `--via api` uses a key from `ANTHROPIC_API_KEY`, or from
-`.env` in this folder (copy `.env.example`), and is billed to that key. Without `--via`: Claude Code if installed, otherwise the API.
-
-`--scenario` takes `s1`–`s4`, `s0` (the example scenario) or a path.
+The first three call Claude, and take `--via` too.
