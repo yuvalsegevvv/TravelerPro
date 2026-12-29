@@ -3,7 +3,8 @@
     python run_team.py                 # s1 to s4 in parallel, written to ../outputs/
     python run_team.py s2
     python run_team.py --planner sonnet    # faster, costs more
-    python run_team.py s4 --ask        # stop, ask the client, go on from the chosen plan and show the final one
+    python run_team.py s4              # no plan fits every rule: asks the client, and goes on from the chosen plan
+    python run_team.py s4 --ask        # also asks at the start who the client is and how to call Claude
     python run_team.py s4 --client dana    # who asked for the trip: a traveler, or any other name
     python run_team.py --via api           # call Claude with an API key instead of Claude Code
 
@@ -22,6 +23,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import os
 import re
 import sys
 import time
@@ -313,6 +315,11 @@ def continue_from(sid: str, option: dict, folder: Path, open_it: bool = False) -
     return out
 
 
+def someone_is_there() -> bool:
+    """A person can answer: a terminal, or PyCharm's Run window, which does not count as a terminal but does accept typing."""
+    return sys.stdin.isatty() and sys.stdout.isatty() or bool(os.environ.get("PYCHARM_HOSTED"))
+
+
 def read_choice(count: int, name: str) -> int:
     """Ask until the answer is a number from 0 to count, so that a stray Enter does not throw the run away."""
     while True:
@@ -331,6 +338,8 @@ def ask_client(sid: str, res: dict, open_it: bool = False) -> None:
     plan = res["plan"]
     if plan["status"] == "feasible":
         return
+    say("\n" + "=" * 60)
+    say(f"{sid}: אין תוכנית שעומדת בכל הדרישות. צריך החלטה של {client_of(res['scenario'])['name']}.")
     say("\n" + plan["question_for_human"] + "\n")
     for n, o in enumerate(res["chosen"], 1):
         say(f"  {n}. {CITY_HE[o['destination']]}: {'; '.join(o['change'])}. סה\"כ {o['plan']['budget']['total']} ₪")
@@ -369,11 +378,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("scenarios", nargs="*", default=["s1", "s2", "s3", "s4"], help="which scenarios to run: s1 s2 s3 s4. Default: all four")
     how = ap.add_argument_group("how to run")
-    how.add_argument("--ask", action="store_true", help="ask who the client is and how to reach Claude, and let the client choose when no plan fits every rule")
+    how.add_argument("--ask", action="store_true", help="also ask at the start who the client is and how to reach Claude, and open the page of every plan")
+    how.add_argument("--no-ask", action="store_true", help="never stop to ask the client. By default the client is asked when no plan fits every rule")
     how.add_argument("--client", metavar="NAME", help="who ordered the trip and decides: a traveler (dana) or any other name. Default: the scenario's organiser")
     claude_calls.add_option(how)
     how.add_argument("--planner", choices=["haiku", "sonnet"], default="haiku", help="model for the planner. sonnet is faster and costs more. Default: haiku")
-    how.add_argument("--no-open", action="store_true", help="with --ask: do not open the visual pages in the browser")
+    how.add_argument("--no-open", action="store_true", help="do not open the visual pages in the browser")
     what = ap.add_argument_group("what the client agrees to change")
     what.add_argument("--destination", choices=["ETH", "ATH", "LON"], help="insist on Eilat, Athens or London")
     what.add_argument("--budget", type=int, metavar="AMOUNT", help="new group budget, in ILS")
@@ -392,19 +402,24 @@ def main(argv=None) -> int:
         a.client = None  # the official client, so the official files may be written
     way = claude_calls.choose(a.via or (claude_calls.ask_way() if a.ask else None))
     A.PLANNER = A.SONNET_PLANNER if a.planner == "sonnet" else A.SPECIALIST
-    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner", "via", "no_open")]
+    change = [f"{k}={v}" for k, v in vars(a).items() if v and k not in ("scenarios", "ask", "planner", "via", "no_open", "no_ask")]
     OUT.mkdir(exist_ok=True)
     say(f"calling Claude through {'the API' if way == 'api' else 'Claude Code'}")
     with progress.running(), ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda sid: one(sid, a, change), a.scenarios))
-    for line, res in results:
+    for line, _ in results:
         say(line)
-        if res and not a.ask:
+    there = someone_is_there()
+    for sid, (_, res) in zip(a.scenarios, results):
+        if not res:
+            continue
+        decision = res["plan"]["status"] == "infeasible"
+        if a.ask or (decision and there and not a.no_ask):
+            ask_client(sid, res, open_it=not a.no_open and there)
+        else:
             show_page(res["page"], False)
-    if a.ask:
-        for sid, (_, res) in zip(a.scenarios, results):
-            if res:
-                ask_client(sid, res, open_it=not a.no_open and sys.stdin.isatty())
+            if decision:
+                say(f"{sid} needs the client's decision. To be asked: python run_team.py {sid} --ask")
     return 0 if all(res for _, res in results) else 1
 
 

@@ -4,7 +4,7 @@
 1. צריך Python 3.10 ומעלה, ו-Claude Code מחובר לחשבון. כל הפקודות רצות מהתיקייה הזאת.
 2. אין Claude Code? מתקינים עם `python -m pip install -r requirements.txt`, מעתיקים את `.env.example` ל-`.env`, כותבים בו מפתח API, ומוסיפים `--via api` לכל הרצה.
 3. מתכננים את ארבעת התרחישים: `python run_team.py`. התוכניות נשמרות ב-`../outputs/`.
-4. נותנים ללקוח לבחור בין חלופות: `python run_team.py s4 --ask`.
+4. אם אין תוכנית שעומדת בכל הדרישות (למשל ב-`python run_team.py s4`), מופיעה בסוף ההרצה שאלה ללקוח. מקלידים את מספר החלופה, והתכנון ממשיך ממנה.
 5. בודקים את התוכניות בבודק הרשמי: `python check_outputs.py`.
 
 ## Options of `run_team.py`
@@ -15,11 +15,12 @@
 
 | Option | What it does |
 |---|---|
-| `--ask` | Asks who the client is and how to reach Claude. If no plan fits every rule, the client picks an alternative and the team continues from it. |
+| `--ask` | Also asks at the start who the client is and how to reach Claude, and opens the page of every plan. |
+| `--no-ask` | Never stops for a question. By default, if no plan fits every rule, the client picks an alternative at the end and the team continues from it. |
 | `--client NAME` | Who ordered the trip and decides: a traveler (`dana`) or any other name. Default: Noa. It does not change who travels. |
 | `--via claude-code` or `--via api` | Use your Claude Code login, or an API key. Default: Claude Code if installed, otherwise the API. |
 | `--planner sonnet` | Faster planning at a higher cost. Default: `haiku`. |
-| `--no-open` | With `--ask`: do not open the visual pages in the browser. |
+| `--no-open` | Do not open the visual pages in the browser. |
 
 **What the client agrees to change**
 

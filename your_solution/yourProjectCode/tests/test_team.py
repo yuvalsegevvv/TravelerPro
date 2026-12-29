@@ -216,6 +216,19 @@ class NoaDecides(unittest.TestCase):
         final, _, _, seen = self.go(lambda: copy.deepcopy(bad))
         self.assertEqual((final["days"], len(seen)), (self.option()["plan"]["days"], 3))
 
+    def test_the_client_is_asked_without_a_flag(self):
+        def asked(argv, status="infeasible", there=True):
+            res = {"plan": {"status": status}, "page": None}
+            with mock.patch.object(R, "one", return_value=("s4", res)), mock.patch.object(R.claude_calls, "choose", return_value="api"), \
+                    mock.patch.object(R, "someone_is_there", return_value=there), mock.patch.object(R, "ask_client") as ask, \
+                    mock.patch("sys.stdout", io.StringIO()) as out:
+                R.main(argv)
+            return ask.called, "--ask" in out.getvalue()
+        self.assertEqual(asked(["s4"]), (True, False))
+        self.assertEqual(asked(["s4"], status="feasible"), (False, False))
+        self.assertEqual(asked(["s4"], there=False), (False, True))  # a script is not stopped, but told what to run
+        self.assertEqual(asked(["s4", "--no-ask"]), (False, True))
+
     def test_the_pages_open_only_when_asked(self):
         plan, tr = self.option()["plan"], R.Trace()
         tr.add("planner", "propose", "x")
