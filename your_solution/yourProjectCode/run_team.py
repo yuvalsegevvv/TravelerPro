@@ -378,8 +378,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("scenarios", nargs="*", default=["s1", "s2", "s3", "s4"], help="which scenarios to run: s1 s2 s3 s4. Default: all four")
     how = ap.add_argument_group("how to run")
-    how.add_argument("--ask", action="store_true", help="also ask at the start who the client is and how to reach Claude, and open the page of every plan")
-    how.add_argument("--no-ask", action="store_true", help="never stop to ask the client. By default the client is asked when no plan fits every rule")
+    how.add_argument("--ask", action="store_true", help="add questions at the start: who the client is and how to reach Claude. Also opens the page of every plan. Not needed for the client's decision")
+    how.add_argument("--no-ask", action="store_true", help="never stop to ask the client. Without it, the client is always asked when no plan fits every rule")
     how.add_argument("--client", metavar="NAME", help="who ordered the trip and decides: a traveler (dana) or any other name. Default: the scenario's organiser")
     claude_calls.add_option(how)
     how.add_argument("--planner", choices=["haiku", "sonnet"], default="haiku", help="model for the planner. sonnet is faster and costs more. Default: haiku")
@@ -419,7 +419,7 @@ def main(argv=None) -> int:
         else:
             show_page(res["page"], False)
             if decision:
-                say(f"{sid} needs the client's decision. To be asked: python run_team.py {sid} --ask")
+                say(f"{sid} needs the client's decision. To be asked, run it in a terminal: python run_team.py {sid}")
     return 0 if all(res for _, res in results) else 1
 
 

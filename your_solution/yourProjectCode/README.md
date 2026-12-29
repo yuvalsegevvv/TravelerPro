@@ -15,14 +15,24 @@
 
 | Option | What it does |
 |---|---|
-| `--ask` | Also asks at the start who the client is and how to reach Claude, and opens the page of every plan. |
-| `--no-ask` | Never stops for a question. By default, if no plan fits every rule, the client picks an alternative at the end and the team continues from it. |
+| `--ask` | Adds questions at the start: who the client is and how to reach Claude. Also opens the page of every plan. Not needed for the human in the loop. |
+| `--no-ask` | Never stops to ask the client. |
 | `--client NAME` | Who ordered the trip and decides: a traveler (`dana`) or any other name. Default: Noa. It does not change who travels. |
 | `--via claude-code` or `--via api` | Use your Claude Code login, or an API key. Default: Claude Code if installed, otherwise the API. |
 | `--planner sonnet` | Faster planning at a higher cost. Default: `haiku`. |
 | `--no-open` | Do not open the visual pages in the browser. |
 
+**Human in the loop**
+
+This is automatic and needs no option. When no plan fits every rule (`s4`), the run ends with a question to the client and numbered
+alternatives, which also open in the browser. The client types a number, and the team improves that plan, checks it again and shows
+the final one. `0` cancels. The final plan is saved in the run's folder as `final_plan_s4.json` and `.html`.
+
+It needs someone to answer, so it works in a terminal and in PyCharm's Run window. In a script, the run ends without asking.
+
 **What the client agrees to change**
+
+To decide in advance instead of answering the question:
 
 | Option | What it does | Example |
 |---|---|---|

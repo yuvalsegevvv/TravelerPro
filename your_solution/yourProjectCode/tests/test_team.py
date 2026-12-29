@@ -223,7 +223,7 @@ class NoaDecides(unittest.TestCase):
                     mock.patch.object(R, "someone_is_there", return_value=there), mock.patch.object(R, "ask_client") as ask, \
                     mock.patch("sys.stdout", io.StringIO()) as out:
                 R.main(argv)
-            return ask.called, "--ask" in out.getvalue()
+            return ask.called, "To be asked" in out.getvalue()
         self.assertEqual(asked(["s4"]), (True, False))
         self.assertEqual(asked(["s4"], status="feasible"), (False, False))
         self.assertEqual(asked(["s4"], there=False), (False, True))  # a script is not stopped, but told what to run
